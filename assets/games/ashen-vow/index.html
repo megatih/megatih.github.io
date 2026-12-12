@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#0c0c15">
+<title>Ashen Vow · Twin-stick arena</title>
+<style>
+* { box-sizing:border-box; -webkit-tap-highlight-color:transparent }
+html,body { margin:0; width:100%; height:100%; overflow:hidden; background:#0c0c15; color:#eee4d8; user-select:none; -webkit-user-select:none; overscroll-behavior:none }
+canvas { display:block; width:100%; height:100%; outline:none; touch-action:none; cursor:crosshair }
+#loading { position:fixed; top:50%; margin:0; width:100%; text-align:center; font:17px Georgia,serif; letter-spacing:5px; text-transform:uppercase; pointer-events:none }
+</style>
+</head>
+<body>
+<canvas tabindex="0" aria-label="Ashen Vow. Click or press Enter to play. Move with WASD, aim and fire with the mouse, dash with Space, slash with right click, unleash wrath with Q, and pause with Escape. On a DualSense press Cross to play. Move with the left stick, aim and fire with the right stick, dash with L2, slash with R2, use Wrath with Triangle, and pause with Options."></canvas>
+<p id="loading" role="status">Ashen Vow</p>
+<script src="arena.js"></script>
+<script src="combat.js"></script>
+<script src="controller.js"></script>
+<script src="display.js"></script>
+<script src="hud.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
