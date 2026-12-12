@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linden Av — city block cutaway</title>
+<meta name="claude:search" content="An interactive 3D diorama of a city block at night, cut open to reveal the subway station beneath the street. Orbit and zoom around a floating cutaway block while subway trains brake into the platform, cars stop at a signalised crosswalk and pedestrians walk, wait and board in the rain. A cinematic, realistic night scene with wet reflective streets, lit shop windows and a tiled subway platform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./styles.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene" aria-label="Interactive 3D cutaway of a city block and subway station"></canvas>
+
+<div id="loader" role="status">
+  <div class="ld-inner">
+    <p class="ld-title">Linden Av</p>
+    <p class="ld-step" id="ld-step">Preparing the block…</p>
+    <div class="ld-bar"><span id="ld-fill"></span></div>
+  </div>
+</div>
+
+<header id="title">
+  <h1>Linden Av</h1>
+  <p>A city block at <span id="clock">11:41 pm</span>, cut open to the subway</p>
+  <p><a href="/2026-12-12-discovering-claude-code-city-block/" style="pointer-events:auto;color:#f2b33d">← Read how this was built</a></p>
+</header>
+
+<aside id="panel" aria-label="Scene controls">
+  <div class="group">
+    <p class="label">View</p>
+    <div class="row" id="views">
+      <button data-view="overview" class="on">Overview</button>
+      <button data-view="street">Street</button>
+      <button data-view="platform">Platform</button>
+      <button data-view="section">Section</button>
+    </div>
+  </div>
+  <div class="group">
+    <p class="label">Scene</p>
+    <div class="row">
+      <button id="t-rain" class="on" aria-pressed="true">Rain</button>
+      <button id="t-orbit" aria-pressed="false">Auto-orbit</button>
+      <button id="t-slow" aria-pressed="false">Slow motion</button>
+      <button id="t-sound" aria-pressed="false">Sound</button>
+    </div>
+  </div>
+  <div class="group">
+    <p class="label">Quality</p>
+    <div class="row" id="quality">
+      <button data-q="high" class="on">High</button>
+      <button data-q="balanced">Balanced</button>
+      <button data-q="low">Low</button>
+    </div>
+  </div>
+  <details id="physics">
+    <summary>How it moves</summary>
+    <ul>
+      <li><b>Trains</b> follow a jerk-limited profile: 1.1 m/s² traction with a constant-power taper, 1.2 m/s² service braking, 0.7 m/s³ jerk, plus Davis running resistance. Wheels (0.86 m) turn at v/r.</li>
+      <li><b>Cars</b> use the Intelligent Driver Model, so they keep a time gap and brake smoothly behind each other. They stop for the signal unless stopping would need more than 3.4 m/s². Body pitch comes from a damped suspension.</li>
+      <li><b>People</b> walk at about 1.35 m/s, with cadence set from stride length so feet don't slide. They keep right, queue at the kerb, take the stairs at tread pitch, pass the turnstiles and board through open doors.</li>
+      <li><b>Rain</b> falls at the terminal velocity of 1.5–4 mm drops (5.5–8.8 m/s) with wind drift. <b>Steam</b> rises from buoyancy that fades as it cools, slows with drag, and is pushed by passing cars.</li>
+    </ul>
+  </details>
+</aside>
+
+<section id="hud" aria-live="off">
+  <div class="tl" id="hud-e"><span class="k">Eastbound</span><span class="v">—</span></div>
+  <div class="tl" id="hud-w"><span class="k">Westbound</span><span class="v">—</span></div>
+  <div class="tl" id="hud-x"><span class="k">Crosswalk</span><span class="v">—</span></div>
+  <div class="tl" id="hud-n"><span class="k">On the block</span><span class="v">—</span></div>
+</section>
+
+<p id="hint">Drag to orbit · scroll to zoom · right-drag to pan</p>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
