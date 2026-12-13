@@ -70,12 +70,80 @@ codex --model gpt-6.3-astra --sandbox workspace-write \
 
 I checked the Codex session log for the Plus weekly usage meter. These are the readings around the two development turns.
 
-| Checkpoint | Weekly allowance used |
-| --- | ---: |
-| First reading as the game build started | 19% |
-| After the first playable build | 23% |
-| After adding and testing gyro | 27% |
+<table class="dead-shift-usage">
+  <thead>
+    <tr><th scope="col">Checkpoint</th><th scope="col">Weekly allowance used</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">First reading as the game build started</th><td>19%</td></tr>
+    <tr><th scope="row">After the first playable build</th><td>23%</td></tr>
+    <tr><th scope="row">After adding and testing gyro</th><td>27%</td></tr>
+  </tbody>
+</table>
 
 That’s an **8 percentage-point rise** on the displayed weekly meter, with four points observed during each phase. The account meter is rounded and can include other activity, so I’d use this as a budget estimate. The project work fit within my included Plus allowance in this run, and the log showed no purchased credit balance at those checkpoints. This was one build at Extra High, without a controlled comparison to another model or effort level. [How Codex usage varies by task](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
 
 For me, the best measure of the spend is what I could try by the end. The first pass was already a three-stage game I could open locally. The second added a genuinely different way to play and a test screen to check it. I’d happily start another experiment with a short prompt like this, then save the detailed follow-up for the feature that makes me want to play one more round.
+
+<style>
+  .intro-header.big-img .post-heading {
+    background-color: rgba(16, 17, 26, .76);
+    border-radius: .5rem;
+    padding: clamp(1rem, 4vw, 2.5rem);
+  }
+  .blog-post pre.highlight {
+    background: #191b25;
+    color: #f8f8f2;
+    border: 1px solid #62677d;
+    border-radius: .5rem;
+    padding: 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .blog-post pre.highlight code,
+  .blog-post pre.highlight code span {
+    color: inherit;
+    background: transparent;
+  }
+  .blog-post :not(pre) > code {
+    background: #1d202b;
+    color: #f9dfa6;
+  }
+  .blog-post .dead-shift-usage {
+    display: table;
+    width: 100%;
+    margin: 1.25rem 0;
+    border-collapse: collapse;
+  }
+  .blog-post .dead-shift-usage th,
+  .blog-post .dead-shift-usage td {
+    background: #222430;
+    color: #f8f8f2;
+    border: 1px solid #62677d;
+    padding: .6rem .75rem;
+  }
+  .blog-post .dead-shift-usage thead th {
+    background: #35394c;
+  }
+  .blog-post .dead-shift-usage tbody tr:nth-child(even) > * {
+    background: #2d3040;
+  }
+  .blog-post .dead-shift-usage tbody th {
+    font-weight: normal;
+  }
+  .blog-post .dead-shift-usage tr > :last-child {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .blog-post blockquote {
+    color: #f8f8f2;
+    background: #222430;
+    border-left-color: #8ca8e5;
+  }
+  .blog-post figcaption {
+    color: #d6d9e5;
+  }
+  .blog-post a {
+    text-decoration: underline;
+  }
+</style>
