@@ -6,6 +6,15 @@ cover-img: /assets/img/ashen-vow/cover.jpg
 thumbnail-img: /assets/img/ashen-vow/cover.jpg
 share-img: /assets/img/ashen-vow/cover.jpg
 tags: [Codex, GPT-6.3 Astra, Game Development, AI]
+short-title: "From a gameplay clip to Ashen Vow"
+blurb: "What I learned by building a twin-stick shooter and asking one more question."
+section: games
+world: pink
+poster: /assets/img/posters/ashen.webp
+thumb: /assets/img/posters/ashen-thumb.webp
+framed: true
+poster-pos: "40% 50%"
+cta: read and play
 ---
 
 I started with an empty folder and an X clip of *KILL KNIGHT*. I wanted to see how far I could get with the new GPT‑6.3 Astra model in Codex if I gave it something I could point at, then tried the result like a player. The result was **Ashen Vow**, an original browser shooter with a knight in a red cloak, five waves of enemies, and an arena that gets much less welcoming once the pillars start throwing beams.

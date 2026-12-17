@@ -6,6 +6,13 @@ categories: [development, git, cli, devtools]
 author: "megatih"
 description: "Master Git from the command line with this cheat sheet for macOS, Linux, and Windows — covering configuration, branching, merging, stashing, tagging, and real-world workflows."
 tags: [git, devtools, productivity, cheatsheet]
+short-title: "The Ultimate Git CLI Cheat Sheet"
+blurb: "Git from the command line on macOS, Linux and Windows."
+section: guides
+world: peach
+poster: /assets/img/posters/git.svg
+thumb: /assets/img/posters/git-thumb.webp
+share-img: /assets/img/posters/git-share.jpg
 ---
 
 # 🧭 The Ultimate Git CLI Cheat Sheet

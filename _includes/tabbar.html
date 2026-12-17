@@ -1,0 +1,14 @@
+{%- if page.id %}
+<nav class="tabs tabs-4" aria-label="Reading tools">
+<button class="tap" type="button" data-do="comfort" aria-controls="comfort" aria-expanded="false"><strong aria-hidden="true">Aa</strong>comfort</button>
+<button class="tap" type="button" data-do="contents" aria-controls="toc" aria-expanded="false">{% include icon.html name="contents" %}contents</button>
+<button class="tap" type="button" data-save="{{ page.url }}" data-title="{{ page.short-title | default: page.title | escape }}" aria-pressed="false">{% include icon.html name="save" %}<span data-save-label>save</span></button>
+<button class="tap" type="button" data-do="share">{% include icon.html name="share" %}<span data-share-label>share</span></button>
+</nav>
+{%- else %}
+<nav class="tabs" aria-label="Quick actions">
+<a class="tap" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% include mark.html %}home</a>
+<button class="tap" type="button" data-do="search">{% include icon.html name="search" %}search</button>
+<a class="tap" href="{{ '/saved/' | relative_url }}"{% if page.url == '/saved/' %} aria-current="page"{% endif %}>{% include icon.html name="save" %}<span>saved <span data-saved-count hidden></span></span></a>
+</nav>
+{%- endif %}

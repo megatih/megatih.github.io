@@ -8,6 +8,11 @@ share-img: /assets/img/my-prayer-times/app-icon.png
 tags: [swift, ios, swiftui, widgetkit, notifications, projects, prayer-times, qibla]
 description: "Introducing My Prayer Times, a free privacy-focused iPhone and iPad app for Muslims with prayer times, tahrim guidance, Qibla direction, widgets, local notifications, and transparent calculation context."
 comments: true
+blurb: "Prayer times, tahrim guidance, Qibla direction, and calculation transparency."
+section: apps
+world: mint
+poster: /assets/img/posters/prayer.webp
+thumb: /assets/img/posters/prayer-thumb.webp
 ---
 
 I am introducing **My Prayer Times**, a free iPhone and iPad app for Muslims

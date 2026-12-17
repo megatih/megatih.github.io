@@ -1,0 +1,6 @@
+{%- comment -%} art.html post=… hero=true|nil : the picture for a post, framed when it is a photo {%- endcomment -%}
+{%- capture _src -%}{%- include poster-src.html post=include.post hero=include.hero -%}{%- endcapture -%}
+{%- assign _framed = include.post.framed -%}
+{%- unless include.post.poster -%}{%- assign _framed = true -%}{%- endunless -%}
+{%- if _src == "" -%}{%- include topic-art.html topic=include.post.topic -%}
+{%- else -%}{%- if include.hero and include.post.poster-hero -%}<picture><source media="(max-width: 759px)" srcset="{{ include.post.poster | relative_url }}">{%- endif -%}<img class="art-img{% if _framed %} framed{% endif %}" src="{{ _src }}" alt="{{ include.alt | escape }}"{% if include.lazy %} loading="lazy"{% endif %} decoding="async"{% if include.post.poster-pos %} style="--pos: {{ include.post.poster-pos }}"{% endif %}>{%- if include.hero and include.post.poster-hero -%}</picture>{%- endif -%}{%- endif -%}

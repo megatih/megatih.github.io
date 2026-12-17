@@ -1,0 +1,4 @@
+{%- assign _t = site.data.topics[include.topic] -%}
+<svg class="topic-art" viewBox="0 0 800 600" preserveAspectRatio="xMidYMin slice" role="img" aria-label="{{ _t.name | default: 'megatih' | escape }}"><rect x="97" y="86" width="620" height="450" rx="24" fill="var(--accent)" opacity=".28"/><rect x="90" y="75" width="620" height="450" rx="24" fill="#fff"/><path d="M90 128V99a24 24 0 0 1 24-24h572a24 24 0 0 1 24 24v29z" fill="var(--world)" opacity=".55"/><circle cx="122" cy="102" r="9" fill="#ff9aa8"/><circle cx="150" cy="102" r="9" fill="#ffd37a"/><circle cx="178" cy="102" r="9" fill="#97dcb4"/>
+{%- if _t -%}<g transform="translate(292 219) scale(9)" fill="{{ _t.color }}"><path d="{{ _t.path }}"/></g>
+{%- else -%}<svg x="280" y="212" width="240" height="218" viewBox="-4 -96 128 116">{% include mark-path.html %}</svg>{%- endif -%}</svg>

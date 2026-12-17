@@ -7,6 +7,15 @@ thumbnail-img: /assets/img/dead-shift/cover.webp
 share-img: /assets/img/dead-shift/cover.webp
 tags: [Codex, GPT-6.3 Astra, Game Development, AI]
 description: "I built Dead Shift, a playable browser rail shooter, with Codex CLI and GPT-6.3 Astra. Here are the two prompts, the settings, and what the weekly usage meter showed."
+short-title: "Building Dead Shift"
+blurb: "Two prompts, an abandoned subway, and a reason to try gyro aiming."
+section: games
+world: rose
+poster: /assets/img/posters/dead.webp
+thumb: /assets/img/posters/dead-thumb.webp
+framed: true
+poster-pos: "84% 50%"
+cta: read and play
 ---
 
 I opened Codex in an empty folder with a small question in mind. Could I describe the feel of an old arcade game in one sentence and get something worth playing in a browser? I ended up with **Dead Shift**, an original horror shooter that takes you through a subway platform, a stalled train, and a service tunnel. Once the first version worked, I had a better question. Could I aim by turning a controller in my hands?
@@ -85,65 +94,3 @@ That’s an **8 percentage-point rise** on the displayed weekly meter, with four
 
 For me, the best measure of the spend is what I could try by the end. The first pass was already a three-stage game I could open locally. The second added a genuinely different way to play and a test screen to check it. I’d happily start another experiment with a short prompt like this, then save the detailed follow-up for the feature that makes me want to play one more round.
 
-<style>
-  .intro-header.big-img .post-heading {
-    background-color: rgba(16, 17, 26, .76);
-    border-radius: .5rem;
-    padding: clamp(1rem, 4vw, 2.5rem);
-  }
-  .blog-post pre.highlight {
-    background: #191b25;
-    color: #f8f8f2;
-    border: 1px solid #62677d;
-    border-radius: .5rem;
-    padding: 1rem;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-  .blog-post pre.highlight code,
-  .blog-post pre.highlight code span {
-    color: inherit;
-    background: transparent;
-  }
-  .blog-post :not(pre) > code {
-    background: #1d202b;
-    color: #f9dfa6;
-  }
-  .blog-post .dead-shift-usage {
-    display: table;
-    width: 100%;
-    margin: 1.25rem 0;
-    border-collapse: collapse;
-  }
-  .blog-post .dead-shift-usage th,
-  .blog-post .dead-shift-usage td {
-    background: #222430;
-    color: #f8f8f2;
-    border: 1px solid #62677d;
-    padding: .6rem .75rem;
-  }
-  .blog-post .dead-shift-usage thead th {
-    background: #35394c;
-  }
-  .blog-post .dead-shift-usage tbody tr:nth-child(even) > * {
-    background: #2d3040;
-  }
-  .blog-post .dead-shift-usage tbody th {
-    font-weight: normal;
-  }
-  .blog-post .dead-shift-usage tr > :last-child {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-  }
-  .blog-post blockquote {
-    color: #f8f8f2;
-    background: #222430;
-    border-left-color: #8ca8e5;
-  }
-  .blog-post figcaption {
-    color: #d6d9e5;
-  }
-  .blog-post a {
-    text-decoration: underline;
-  }
-</style>

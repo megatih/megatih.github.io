@@ -1,88 +1,67 @@
 ---
 layout: base
 ---
+{%- assign t = page.short-title | default: page.title | strip_html -%}
+{%- capture mins %}{% include minutes.html post=page %}{% endcapture -%}
+<article class="post" data-url="{{ page.url }}" data-min="{{ mins }}">
+<header class="post-hero world-{% include world.html post=page %}">
+<div class="post-say">
+<h1 class="{% include size.html text=t %}">{{ t }}</h1>
+<div>
+{%- if page.subtitle %}
+<p class="post-sub">{{ page.subtitle | strip_html }}</p>
+{%- endif %}
+<p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>, {{ mins }} min read{% if page.last-updated %}, updated {{ page.last-updated | date: "%-d %b %Y" }}{% endif %}</p>
+</div>
+</div>
+<div class="post-art">{% include art.html post=page hero=true %}</div>
+</header>
 
-{% include header.html type="post" %}
+<div class="post-body">
+<nav class="toc" id="toc" aria-label="In this post" tabindex="-1"><div class="toc-head"><p>in this {% if page.section == 'guides' %}guide{% else %}post{% endif %}</p><button class="done" type="button" data-do="close-sheet">done</button></div><ol></ol></nav>
+<div class="column">
+<div class="prose" id="prose">
+{{ content }}
+</div>
+<section class="after" aria-label="After the post">
+{%- if page.tags.size > 0 %}
+<ul class="tags" aria-label="Tags">
+{%- for tag in page.tags %}
+<li><a class="tap" href="{{ '/tags/' | relative_url }}#{{ tag | url_encode | replace: '+', '%20' }}">{{ tag }}</a></li>
+{%- endfor %}
+</ul>
+{%- endif %}
+<div class="after-share">
+<button class="line-btn tap" type="button" data-do="share"><span data-share-label>share this post</span></button>
+{%- assign u = page.url | absolute_url | url_encode %}{% assign ut = page.title | strip_html | url_encode %}
+<a href="https://x.com/intent/post?text={{ ut }}&amp;url={{ u }}" target="_blank" rel="noopener">x</a>
+<a href="https://www.linkedin.com/sharing/share-offsite/?url={{ u }}" target="_blank" rel="noopener">linkedin</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u={{ u }}" target="_blank" rel="noopener">facebook</a>
+</div>
+</section>
 
-<main class="{% if page.full-width %} container-fluid {% else %} container-md {% endif %}">
-  <div class="row">
-    <div class="{% if page.full-width %} col {% else %} col-xl-8 offset-xl-2 col-lg-10 offset-lg-1 {% endif %}">
+{%- if page.comments and site.giscus.repository %}
+<section class="comments" id="comments" aria-labelledby="comments-h">
+<h2 id="comments-h">comments</h2>
+<p>Join in with your GitHub account. No other sign-up needed.</p>
+<div class="giscus" data-repo="{{ site.giscus.repository }}" data-repo-id="{{ site.giscus.repository-id }}" data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.category-id }}" data-mapping="{{ site.giscus.mapping }}"></div>
+<noscript><p>Comments need JavaScript.</p></noscript>
+</section>
+{%- endif %}
+</div>
+<div class="side">{% include comfort.html %}</div>
+</div>
+</article>
 
-      {% if page.gh-repo %}
-        {% assign gh_split =  page.gh-repo | split:'/'  %}
-        {% assign gh_user =  gh_split[0]  %}
-        {% assign gh_repo =  gh_split[1]  %}
-
-        <div id="header-gh-btns">
-          {% if page.gh-badge.size > 0 %}
-            {% for badge in page.gh-badge %}
-              {% case badge %}
-                {% when 'star'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=star&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'watch'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=watch&v=2&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'fork'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&repo={{ gh_repo }}&type=fork&count=true" frameborder="0" scrolling="0" width="120px" height="20px"></iframe>
-                {% when 'follow'%}
-                  <iframe src="https://ghbtns.com/github-btn.html?user={{ gh_user }}&type=follow&count=true" frameborder="0" scrolling="0" width="220px" height="20px"></iframe>
-              {% endcase %}
-            {% endfor %}
-          {% endif %}
-        </div>
-      {% endif %}
-
-      {% if page.before-content %}
-        <div class="before-content">
-          {% for file in page.before-content %}
-            {% include {{ file }} %}
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      <div class="blog-post">
-        {{ content }}
-      </div>
-
-      {% if page.tags.size > 0 %}
-        <div class="blog-tags">
-          <span>Tags:</span>
-          {% for tag in page.tags %}
-            <a href="{{ '/tags' | relative_url }}#{{- tag -}}">{{- tag -}}</a>
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      {% if page.after-content %}
-        <div class="after-content">
-          {% for file in page.after-content %}
-            {% include {{ file }} %}
-          {% endfor %}
-        </div>
-      {% endif %}
-
-      {% if page.social-share %}
-        {% include social-share.html %}
-      {% endif %}
-
-      <ul class="pagination blog-pager">
-        {% if page.previous.url %}
-        <li class="page-item previous">
-          <a class="page-link" href="{{ page.previous.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.previous.title | strip_html | xml_escape}}">
-            <i class="fas fa-arrow-left" alt="Previous Post"></i>
-            <span class="d-none d-sm-inline-block">Previous Post</span>
-          </a>
-        </li>
-        {% endif %}
-        {% if page.next.url %}
-        <li class="page-item next">
-          <a class="page-link" href="{{ page.next.url | relative_url }}" data-toggle="tooltip" data-placement="top" title="{{page.next.title | strip_html | xml_escape}}">
-            <span class="d-none d-sm-inline-block">Next Post</span>
-            <i class="fas fa-arrow-right" alt="Next Post"></i>
-          </a>
-        </li>
-        {% endif %}
-      </ul>
-      {% include comments.html %}
-    </div>
-  </div>
-</main>
+{%- assign one = page.previous -%}{%- assign one_label = "previous post" -%}
+{%- unless one -%}{%- assign one = page.next -%}{%- assign one_label = "next post" -%}{%- endunless -%}
+{%- assign two = nil -%}{%- assign two_label = "related" -%}
+{%- assign pool = site.posts | where: "section", page.section -%}
+{%- for p in pool -%}{%- if two == nil and p.url != page.url and p.url != one.url -%}{%- assign two = p -%}{%- endif -%}{%- endfor -%}
+{%- if two == nil -%}{%- for p in site.posts -%}{%- if two == nil and p.url != page.url and p.url != one.url -%}{%- assign two = p -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- if one %}
+<nav class="keep" aria-label="Keep reading">
+{% include keep.html post=one label=one_label %}
+{%- if two %}{% include keep.html post=two label=two_label %}{% endif %}
+</nav>
+{%- endif %}

@@ -8,33 +8,15 @@ share-img: /assets/img/cityblock/overview.jpg
 tags: [claude, claude-code, ai, threejs, webgl, 3d, projects]
 description: "Can Claude Code with Opus 5.5 recreate a living 3D city block from a prompt in a Matthew Berman video? Here are the exact prompt and settings, what happened, and tips so you can experiment too."
 comments: true
+blurb: "Asking Claude Code for something a little too ambitious."
+section: games
+world: periwinkle
+poster: /assets/img/posters/city.webp
+thumb: /assets/img/posters/city-thumb.webp
+framed: true
+poster-pos: "62% 50%"
+cta: read and explore
 ---
-
-<style>
-  .cb-lead { font-size: 1.35rem; line-height: 1.5; font-weight: 500; margin: 0.5rem 0 1.5rem; }
-  .cb-card { border: 1px solid rgba(127,127,127,.35); border-radius: 12px; padding: 1rem 1.25rem; margin: 1.25rem 0; background: rgba(127,127,127,.06); }
-  .cb-card p:last-child { margin-bottom: 0; }
-  table.cb-table { width: 100%; border: 0; border-collapse: collapse; margin: 1.25rem 0; font-size: .95rem; }
-  table.cb-table, table.cb-table tr, table.cb-table th, table.cb-table td { background: transparent !important; color: inherit !important; }
-  .cb-table th, .cb-table td { padding: .6rem .75rem; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid rgba(127,127,127,.3); }
-  .cb-table td:first-child { font-weight: 600; width: 30%; }
-  .cb-steps { counter-reset: step; list-style: none; padding: 0; margin: 1.25rem 0; }
-  .cb-steps li { counter-increment: step; position: relative; padding: .9rem 1rem .9rem 3.6rem; margin-bottom: .75rem; border: 1px solid rgba(127,127,127,.35); border-radius: 12px; background: rgba(127,127,127,.06); }
-  .cb-steps li::before { content: counter(step); position: absolute; left: 1rem; top: .85rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #c2620e; color: #fff; font-weight: 700; text-align: center; line-height: 1.9rem; }
-  figure.cb-fig { margin: 1.75rem 0; text-align: center; }
-  figure.cb-fig img { display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.3); }
-  figure.cb-fig figcaption { font-size: .9rem; opacity: .8; margin-top: .6rem; line-height: 1.45; }
-  .cb-pair { display: flex; align-items: flex-start; gap: 1rem; }
-  .cb-pair figure.cb-fig { flex: 1 1 0; min-width: 0; margin-top: .5rem; }
-  @media (max-width: 640px) { .cb-pair { flex-direction: column; gap: 0; } .cb-pair figure.cb-fig { width: 100%; } }
-  .cb-btns { text-align: center; margin: 1.5rem 0; }
-  .cb-btns a { margin: .25rem; }
-  .blog-post pre.highlight, .blog-post pre { background: #1b1d27 !important; border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: 1rem; white-space: pre-wrap; }
-  .blog-post pre code, .blog-post pre code span { color: #f8f8f2 !important; background: transparent !important; }
-  .blog-post div.highlighter-rouge { margin-bottom: .9rem; }
-  blockquote.cb-prompt p { color: inherit; opacity: 1; font-style: normal; margin: 0; }
-  blockquote.cb-prompt { border-left: 5px solid #c2620e; border-radius: 0 12px 12px 0; background: rgba(127,127,127,.08); padding: 1rem 1.25rem; font-size: 1.1rem; color: inherit; font-style: normal; }
-</style>
 
 <p class="cb-lead">The prompt behind this project came directly from <strong>Matthew Berman's</strong> YouTube video, <a href="https://youtu.be/TcFllBLc8F0">"OpenAI Is So Back"</a>. I wanted to find out if I could recreate it using Claude Code with Opus 5.5.</p>
 

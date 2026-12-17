@@ -8,6 +8,13 @@ share-img: /assets/img/claude-code-start/share.jpg
 tags: [claude, claude-code, ai, tutorial, productivity]
 description: "A beginner's Claude Code tutorial for solo app developers: install it, run the first setup commands, ship a small feature with a simple daily loop, and learn the ten commands worth remembering."
 comments: true
+short-title: "Getting started with Claude Code"
+blurb: "Set it up once, learn one daily loop, and remember ten commands."
+section: guides
+world: lavender
+poster: /assets/img/posters/claude.svg
+poster-hero: /assets/img/posters/claude-terminal.svg
+thumb: /assets/img/posters/claude-thumb.webp
 ---
 
 <p class="cs-lead">Claude Code has more than a hundred commands. You need about ten of them. This guide takes you from installing it to finishing your first small feature, with a routine you can repeat every day.</p>
@@ -428,47 +435,3 @@ If you get stuck, or have a command that deserves a place in the top ten, tell m
 
 *Checked against Claude Code 2.1.351 and its official documentation on 17 December 2026. Examples marked "In the wild" link to where they were published. Claude Code changes quickly, so if something looks different, run `/help` or `/changelog`.*
 
-<style>
-  .cs-lead { font-size: 1.35rem; line-height: 1.5; font-weight: 500; margin: .5rem 0 1.5rem; }
-  .cs-card { border: 1px solid rgba(127,127,127,.4); border-radius: 12px; padding: 1rem 1.25rem; margin: 1.25rem 0; background: rgba(127,127,127,.08); }
-  .cs-card > :last-child { margin-bottom: 0; }
-  .cs-tip { border-left: 5px solid #bd93f9; border-radius: 0 12px 12px 0; background: rgba(189,147,249,.09); font-size: .95rem; }
-  .cs-tip .cs-tip-title { margin: 0 0 .5rem; font-family: 'Open Sans', Helvetica, Arial, sans-serif; font-weight: 700; color: #d6bcfa; }
-  .cs-tip ul { list-style: none; padding: 0; margin: 0; }
-  .cs-tip li { margin: 0 0 .55rem; }
-  .cs-tip li:last-child { margin-bottom: 0; }
-  .cs-see { border-left: 5px solid #50fa7b; border-radius: 0 12px 12px 0; }
-  .cs-warn { border-left: 5px solid #ffb86c; border-radius: 0 12px 12px 0; }
-  .blog-post h2 { margin-top: 2.5rem; }
-  .blog-post h3 { margin-top: 2rem; }
-  .cs-loop { list-style: none; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1.35fr 1fr 1fr; gap: .4rem; padding: 0; margin: 1.5rem 0; }
-  .cs-loop li { border: 1px solid rgba(139,233,253,.5); border-radius: 12px; padding: .7rem .2rem; text-align: center; background: rgba(139,233,253,.07); }
-  .cs-loop strong { display: block; font-family: Menlo, Consolas, monospace; font-size: .82rem; color: #8be9fd; white-space: nowrap; }
-  .cs-loop span { display: block; font-size: .85rem; margin-top: .2rem; }
-  table.cs-table { display: table; width: 100%; border: 0; border-collapse: collapse; margin: 1.25rem 0; font-size: .95rem; }
-  table.cs-table tr, table.cs-table th, table.cs-table td { background: transparent !important; color: inherit; }
-  table.cs-table tr { border: 0; }
-  table.cs-table th, table.cs-table td { padding: .65rem .6rem; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid rgba(127,127,127,.4); }
-  table.cs-table td:first-child { white-space: nowrap; }
-  @media (max-width: 767px) {
-    .cs-loop { grid-template-columns: 1fr; }
-    .cs-loop li { display: flex; justify-content: space-between; align-items: baseline; padding: .5rem 1rem; }
-    .cs-loop strong { font-size: .95rem; }
-  }
-  @media (max-width: 600px) {
-    table.cs-when td:nth-child(2)::before { content: "When "; }
-    table.cs-table td:first-child { font-weight: 700; }
-    table.cs-try td:first-child::before { content: "Instead of: "; }
-    table.cs-try td:nth-child(2)::before { content: "Try: "; font-weight: 700; }
-    table.cs-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-    table.cs-table, table.cs-table tbody, table.cs-table tr, table.cs-table td { display: block; width: 100%; }
-    table.cs-table tr { border-bottom: 1px solid rgba(127,127,127,.4); padding: .7rem 0; }
-    table.cs-table td { border: 0; padding: .1rem 0; }
-    table.cs-table td:first-child { white-space: normal; }
-  }
-  .blog-post :not(pre) > code { background: #1b1d27; color: #ffb3dd; border: 1px solid rgba(127,127,127,.3); overflow-wrap: anywhere; }
-  .blog-post pre.highlight, .blog-post pre { background: #1b1d27 !important; border: 1px solid rgba(127,127,127,.4); border-radius: 10px; padding: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .blog-post pre code, .blog-post pre code span { color: #f8f8f2 !important; background: transparent !important; border: 0; }
-  .blog-post div.highlighter-rouge { margin-bottom: 1rem; }
-  .intro-header.big-img .post-heading { background: rgba(16,17,26,.9); border-radius: 12px; padding: 1.25rem 1.5rem; margin: 3rem 0; }
-</style>
