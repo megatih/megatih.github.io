@@ -342,8 +342,7 @@ html:not(.js) .filters, html:not(.js) [data-save] { display: none; }
 .stack { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .stack li { min-height: 190px; padding: 24px; border-radius: 24px; background: var(--world); color: #251b3f; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .stack span { display: flex; gap: 14px; }
-.stack svg { width: 64px; height: 64px; }
-.stack code { font: 700 40px/64px var(--mono); }
+.stack svg, .stack img { width: 64px; height: 64px; }
 .stack strong { font-size: 30px; line-height: 1; letter-spacing: -.04em; }
 .about-ai { max-width: 26em; font-size: 28px; line-height: 1.35; letter-spacing: -.015em; text-wrap: pretty; }
 .about-words { font-size: 24px; gap: 24px !important; }
@@ -559,9 +558,8 @@ html:not(.js) .filters, html:not(.js) [data-save] { display: none; }
   .about-part > div { gap: 24px; }
   .stack { gap: 12px; }
   .stack li { min-height: 132px; padding: 18px; border-radius: 20px; }
-  .stack svg { width: 44px; height: 44px; }
-  .stack code { font-size: 27px; line-height: 44px; }
-  .stack strong { font-size: 23px; }
+  .stack svg, .stack img { width: 44px; height: 44px; }
+  .stack strong { font-size: min(23px, 6vw); }
   .about-ai { font-size: 20px; }
   .about-words { font-size: 19px; }
   .saved { padding: 8px 20px 72px; }

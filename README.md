@@ -48,4 +48,4 @@ bundle exec jekyll serve
 
 ## Credits
 
-The blog began on [Beautiful Jekyll](https://beautifuljekyll.com) by Dean Attali (MIT, see `LICENSE`), and the RSS feed template still comes from it. Topic logos are from [Simple Icons](https://simpleicons.org).
+The blog began on [Beautiful Jekyll](https://beautifuljekyll.com) by Dean Attali (MIT, see `LICENSE`), and the RSS feed template still comes from it. Topic logos are from [Simple Icons](https://simpleicons.org). The Lazarus icon is from the [Lazarus project](https://www.lazarus-ide.org).
