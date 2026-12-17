@@ -1,0 +1,9 @@
+{%- assign _p = include.post -%}
+{%- if include.thumb and _p.thumb -%}{{ _p.thumb | relative_url }}
+{%- elsif include.hero and _p.poster-hero -%}{{ _p.poster-hero | relative_url }}
+{%- elsif _p.poster -%}{{ _p.poster | relative_url }}
+{%- elsif _p.topic -%}
+{%- elsif _p.cover-img.first -%}{{ _p.cover-img[0].first.first | relative_url }}
+{%- elsif _p.cover-img -%}{{ _p.cover-img | relative_url }}
+{%- elsif _p.thumbnail-img -%}{{ _p.thumbnail-img | relative_url }}
+{%- endif -%}

@@ -1,0 +1,19 @@
+---
+layout: null
+---
+[
+{%- for post in site.posts -%}
+{%- capture m %}{% include minutes.html post=post %}{% endcapture -%}
+{%- capture th %}{% include poster-src.html post=post thumb=true %}{% endcapture -%}
+{%- capture ps %}{% include poster-src.html post=post %}{% endcapture -%}
+{%- capture w %}{% include world.html post=post %}{% endcapture -%}
+{"t":{{ post.short-title | default: post.title | strip_html | jsonify }},"full":{{ post.title | strip_html | jsonify }},"u":{{ post.url | relative_url | jsonify }},"id":{{ post.url | jsonify }},"k":"{% if post.section == 'guides' %}guide{% else %}post{% endif %}","w":{{ w | jsonify }},"i":{{ th | strip | jsonify }},"p":{{ ps | strip | jsonify }},"m":{{ m }},"d":{{ post.date | date: "%-d %b %Y" | jsonify }},"g":{{ post.tags | join: " " | jsonify }},"s":{{ post.subtitle | default: post.description | strip_html | jsonify }},"b":{{ post.content | strip_html | strip_newlines | truncate: 9000 | jsonify }}},
+{%- endfor -%}
+{%- for p in site.data.projects -%}
+{"t":{{ p.action | append: " " | append: p.name | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":{{ p.kind | jsonify }},"w":{{ p.world | jsonify }},"i":{{ p.thumb | relative_url | jsonify }},"s":{{ p.blurb | jsonify }}},
+{%- endfor -%}
+{%- assign privacy = site.html_pages | where_exp: "p", "p.kind == 'app'" -%}
+{%- for p in privacy -%}{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":"page","w":"mint","i":{{ '/assets/img/posters/prayer-thumb.webp' | relative_url | jsonify }},"s":{{ p.subtitle | jsonify }}},{%- endfor -%}
+{"t":"about me","u":{{ '/aboutme/' | relative_url | jsonify }},"k":"page","w":"lavender","y":"m","s":"megat iskandar hashim"},
+{"t":"browse by tag","u":{{ '/tags/' | relative_url | jsonify }},"k":"page","w":"butter","y":"#","s":"topics"}
+]

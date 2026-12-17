@@ -8,38 +8,14 @@ share-img: /assets/img/c3d-mcp/cover.jpg
 tags: [cheetah3d, mcp, ai, 3d, macos, claude, codex, antigravity, projects]
 description: "c3d-mcp lets an AI assistant build, light and render scenes inside Cheetah3D on your Mac. A friendly guide with a one-download Mac app and three benchmark scenes: a Cornell Box, a Cyberpunk Diorama and a Macross YF-19 fighter jet."
 comments: true
+blurb: "Tell an AI what to build, and watch it appear in Cheetah3D."
+section: apps
+world: orchid
+poster: /assets/img/posters/c3d.webp
+thumb: /assets/img/posters/c3d-thumb.webp
+framed: true
+poster-pos: "76% 50%"
 ---
-
-<style>
-  .c3d-lead { font-size: 1.35rem; line-height: 1.5; font-weight: 500; margin: 0.5rem 0 1.5rem; }
-  .c3d-card { border: 1px solid rgba(127,127,127,.35); border-radius: 12px; padding: 1rem 1.25rem; margin: 1.25rem 0; background: rgba(127,127,127,.06); }
-  .c3d-card p:last-child { margin-bottom: 0; }
-  .c3d-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0; font-size: 0.95rem; }
-  table.c3d-table, table.c3d-table tr, table.c3d-table th, table.c3d-table td { background: transparent !important; color: inherit !important; }
-  table.c3d-table { border: 0; }
-  .c3d-table th, .c3d-table td { padding: .6rem .75rem; text-align: left; vertical-align: top; border: 0; border-bottom: 1px solid rgba(127,127,127,.3); }
-  .c3d-table th { font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
-  .c3d-table td:first-child { font-weight: 600; white-space: nowrap; }
-  @media (max-width: 640px) {
-    .c3d-table, .c3d-table tbody, .c3d-table tr, .c3d-table td { display: block; width: 100%; }
-    .c3d-table thead { display: none; }
-    .c3d-table tr { padding: .5rem 0; border-bottom: 1px solid rgba(127,127,127,.3); }
-    .c3d-table td { border: 0; padding: .15rem 0; white-space: normal !important; }
-  }
-  .c3d-steps { counter-reset: step; list-style: none; padding: 0; margin: 1.25rem 0; }
-  .c3d-steps li { counter-increment: step; position: relative; padding: .9rem 1rem .9rem 3.6rem; margin-bottom: .75rem; border: 1px solid rgba(127,127,127,.35); border-radius: 12px; background: rgba(127,127,127,.06); }
-  .c3d-steps li::before { content: counter(step); position: absolute; left: 1rem; top: .85rem; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: #7c4dff; color: #fff; font-weight: 700; text-align: center; line-height: 1.9rem; }
-  figure.c3d-fig { margin: 1.5rem 0; text-align: center; }
-  figure.c3d-fig img { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 4px 18px rgba(0,0,0,.25); }
-  figure.c3d-fig figcaption { font-size: .9rem; opacity: .8; margin-top: .6rem; line-height: 1.4; }
-  .c3d-pair { display: flex; align-items: flex-start; gap: 1rem; }
-  .c3d-pair figure.c3d-fig { margin: 0; min-width: 0; }
-  .c3d-pair figure.c3d-fig img { display: block; width: 100%; height: auto; }
-  @media (max-width: 640px) { .c3d-pair { flex-direction: column; align-items: stretch; } .c3d-pair figure.c3d-fig { flex: none !important; } }
-  .c3d-cmd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .9rem; word-break: break-all; }
-  .c3d-btns { text-align: center; margin: 1.5rem 0; }
-  .c3d-btns a { margin: .25rem; }
-</style>
 
 <p class="c3d-lead"><strong>c3d-mcp</strong> lets an AI assistant build, light and render scenes inside Cheetah3D on your Mac, while you simply describe what you want in plain English.</p>
 

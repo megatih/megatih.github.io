@@ -1,7 +1,7 @@
 # Project Context: Megat's Website (Jekyll)
 
 ## Project Overview
-This project is a personal static website for **Megat Iskandar Hashim Bin Ismail**, hosted on GitHub Pages (`megatih.github.io`). It is built using [Jekyll](https://jekyllrb.com/) and utilizes the [Beautiful Jekyll](https://beautifuljekyll.com/) theme by Dean Attali.
+This project is a personal static website for **Megat Iskandar Hashim Bin Ismail**, hosted on GitHub Pages (`megatih.github.io`). It is built using [Jekyll](https://jekyllrb.com/) with its own custom theme, which lives in this repository. See `README.md` for the post settings.
 
 The site features a blog, an "About Me" section, and links to various social media profiles.
 
@@ -28,20 +28,20 @@ The site features a blog, an "About Me" section, and links to various social med
 *   **Blog Posts:**
     *   Located in `_posts/`.
     *   Filename format: `YYYY-MM-DD-title.md` (e.g., `2025-10-29-setting-up-ubuntu.md`).
-    *   **Front Matter:** Must include `layout: post`, `title`, `subtitle`, and `tags`.
+    *   **Front Matter:** Must include `title`, `subtitle`, and `tags`. Optional: `short-title`, `section`, `world`, `topic`, `poster`.
 *   **Pages:**
-    *   Located in the root directory (e.g., `aboutme.md`).
+    *   Located in the root directory (e.g., `aboutme.html`).
     *   **Front Matter:** Must include `layout: page` and `title`.
 
 ### Configuration
-*   **Main Config:** `_config.yml` controls site-wide settings like title, author, navigation links (`navbar-links`), social links, and enabled plugins.
-*   **Theme:** The project uses the `beautiful-jekyll-theme`. Custom styles can be added to `assets/css/` if configured in `_config.yml`, though the theme primarily uses `assets/css/beautifuljekyll.css`.
+*   **Main Config:** `_config.yml` controls the site name, footer links, filter sections and comments.
+*   **Theme:** Styles are in `assets/css/site.css` and behaviour is in `assets/js/site.js`.
 
 ### Assets
 *   **Images:** Store in `assets/img/`.
 *   **CSS/JS:** Located in `assets/css/` and `assets/js/`.
 
 ### Key Directories
-*   `_layouts/`: HTML templates for different page types (`post`, `page`, `home`).
-*   `_includes/`: Reusable HTML snippets (e.g., `header.html`, `footer.html`, social links).
-*   `_data/`: Data files (currently `ui-text.yml`).
+*   `_layouts/`: HTML templates (`base`, `home`, `post`, `page`).
+*   `_includes/`: Reusable HTML snippets (e.g., `header.html`, `footer.html`, `art.html`).
+*   `_data/`: `projects.yml` (home page showcase) and `topics.yml` (official logos for posters).

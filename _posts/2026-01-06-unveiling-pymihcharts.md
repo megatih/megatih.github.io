@@ -8,6 +8,11 @@ share-img: https://raw.githubusercontent.com/megatih/PyMIHCharts/main/PyMIHChart
 tags: [python, finance, technical-analysis, pyside6, projects]
 description: "Introducing PyMIHCharts — an open-source Python/PySide6 desktop app for TD Sequential technical analysis with smooth custom charting and yfinance stock data integration."
 comments: true
+blurb: "A technical analysis tool for the desktop."
+section: apps
+world: butter
+poster: /assets/img/posters/charts.webp
+thumb: /assets/img/posters/charts-thumb.webp
 ---
 
 I am thrilled to announce the release of my latest project: **[PyMIHCharts](https://github.com/megatih/PyMIHCharts)**.

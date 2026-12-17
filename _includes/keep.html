@@ -1,0 +1,2 @@
+{%- assign kt = include.post.short-title | default: include.post.title | strip_html %}
+<a class="keep-card world-{% include world.html post=include.post %}" href="{{ include.post.url | relative_url }}" data-card="{{ include.post.url | relative_url }}"><span class="keep-art">{% include art.html post=include.post lazy=true %}</span><span class="keep-say"><span>{{ include.label }}</span><strong>{{ kt }}</strong></span></a>

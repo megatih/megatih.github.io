@@ -1,0 +1,6 @@
+{%- assign p = include.p %}
+<a class="proj world-{{ p.world }}" href="{{ p.url | relative_url }}">
+<span class="proj-art{% if p.framed %} mat{% endif %}"><img src="{{ p.img | relative_url }}" alt="{{ p.alt | escape }}" loading="lazy" decoding="async" style="object-position: {{ p.pos | default: '50% 50%' }}"></span>
+<span class="proj-name"><strong>{{ p.name }}</strong><em>{{ p.action }}</em></span>
+<span class="proj-say">{{ p.blurb }}</span>
+</a>

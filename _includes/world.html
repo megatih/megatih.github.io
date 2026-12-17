@@ -1,0 +1,1 @@
+{%- if include.post.world -%}{{ include.post.world }}{%- elsif include.post.topic and site.data.topics[include.post.topic] -%}{{ site.data.topics[include.post.topic].world }}{%- else -%}lavender{%- endif -%}

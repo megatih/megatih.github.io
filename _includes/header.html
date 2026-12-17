@@ -1,65 +1,25 @@
-{% assign date_format = site.date_format | default: "%B %-d, %Y" %}
-
-{% if page.cover-img %}
-  <div id="header-big-imgs" data-num-img={% if page.cover-img.first %}{{ page.cover-img.size }}{% else %}1{% endif %}
-    {% for bigimg in page.cover-img %}
-    {% assign imgnum = forloop.index %}
-    {% for imginfo in bigimg %}
-    {% if imginfo[0] %}
-      data-img-src-{{ imgnum }}="{{ imginfo[0] | absolute_url }}"
-      data-img-desc-{{ imgnum }}="{{ imginfo[1] }}"
-    {% else %}
-      data-img-src-{{ imgnum }}="{{ imginfo | absolute_url }}"
-    {% endif %}
-    {% endfor %}
-    {% endfor %}
-  ></div>
-{% endif %}
-
-<header class="header-section {% if page.cover-img %}has-img{% endif %}">
-<div class="intro-header {% if page.cover-img %} big-img {% endif %}">
-  {% if page.cover-img or page.title %}
-  <div class="container-md">
-    <div class="row">
-      <div class="col-xl-8 offset-xl-2 col-lg-10 offset-lg-1">
-        <div class="{{ include.type }}-heading">
-          <h1>{% if page.title %}{{ page.title | strip_html }}{% else %}<br/>{% endif %}</h1>
-          {% if page.subtitle %}
-            {% if include.type == "page" %}
-              <hr class="small">
-              <span class="{{ include.type }}-subheading">{{ page.subtitle | strip_html }}</span>
-            {% else %}
-              <h2 class="{{ include.type }}-subheading">{{ page.subtitle | strip_html }}</h2>
-            {% endif %}
-          {% endif %}
-          
-          {% if include.type == "post" %} 
-            {% if page.author %}
-              By <strong>{{ page.author | strip_html }}</strong><br>
-            {% endif%}
-            <span class="post-meta">Posted on {{ page.date | date: date_format }}</span>
-            {% if page.last-updated %}
-              <span class="post-meta">
-                <span class="d-none d-md-inline middot">&middot;</span>
-                Last updated {{ page.last-updated | date: date_format }}
-              </span>
-            {% endif %}
-            {% if page.readtime %}
-              {% include readtime.html %}
-            {% endif %}
-          {% endif %}
-        </div>
-      </div>
-    </div>
-  </div>
-  {% endif %}
-  {% if page.cover-img %}<span class='img-desc'></span>{% endif %}
+<a class="skip" href="#main">Skip to content</a>
+<header class="top{% if page.id %} top-post{% endif %}">
+{%- if page.id %}
+<div class="bar" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div></div></div>
+{%- endif %}
+<div class="top-in">
+<a class="home" href="{{ '/' | relative_url }}" aria-label="megatih, home">{% include logo.html %}</a>
+<nav class="menu" aria-label="Main">
+<a href="{{ '/#posts' | relative_url }}">posts</a>
+<a href="{{ '/#projects' | relative_url }}">projects</a>
+<a href="{{ '/aboutme/' | relative_url }}"{% if page.url == '/aboutme/' %} aria-current="page"{% endif %}>about</a>
+</nav>
+<div class="tools">
+<button class="tool tap wide-search" type="button" data-do="search">{% include icon.html name="search" %}<span>search</span><kbd>⌘K</kbd></button>
+<button class="tool tap small-search" type="button" data-do="search" aria-label="Search">{% include icon.html name="search" %}</button>
+{%- if page.id %}
+<button class="tool tap hide-s" type="button" data-save="{{ page.url }}" data-title="{{ page.short-title | default: page.title | escape }}" aria-label="Save for later" aria-pressed="false">{% include icon.html name="save" %}</button>
+<button class="tool tap hide-s aa" type="button" data-do="comfort" aria-label="Reading comfort" aria-expanded="false" aria-controls="comfort">Aa</button>
+{%- else %}
+<a class="tool tap hide-s" href="{{ '/saved/' | relative_url }}" aria-label="Saved posts">{% include icon.html name="save" %}<span data-saved-count hidden></span></a>
+{%- endif %}
+<button class="tool tap" type="button" data-do="theme" aria-label="Switch between light and dark">{% include icon.html name="theme" %}</button>
 </div>
-
-{% if page.header-extra %}
-  {% for file in page.header-extra %}
-    {% include {{ file }} %}
-  {% endfor %}
-{% endif %}
-
+</div>
 </header>

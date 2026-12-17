@@ -1,122 +1,82 @@
 ---
-layout: page
+layout: base
 ---
+{%- assign first = site.posts.first -%}
+{%- assign first_title = first.short-title | default: first.title | strip_html -%}
+<h1 class="sr">{{ site.title }}: {{ site.tagline }}</h1>
 
-{{ content }}
+<section class="cover world-{% include world.html post=first %}" data-card="{{ first.url | relative_url }}" aria-label="Newest post">
+<h2 class="cover-title {% include size.html text=first_title %}"><a href="{{ first.url | relative_url }}">{{ first_title }}</a></h2>
+<div class="cover-row">
+<div class="cover-say">
+{%- assign say = first.blurb | default: first.subtitle | default: first.description | strip_html | strip -%}{%- assign end = say | slice: -1, 1 -%}
+<p>{{ say }}{% unless say == '' or end == '.' or end == '?' or end == '!' %}.{% endunless %} The newest {% if first.section == 'guides' %}guide{% else %}post{% endif %}, {% capture m %}{% include minutes.html post=first %}{% endcapture %}{% if m == '8' or m == '11' or m == '18' %}an{% else %}a{% endif %} {{ m }} minute read.</p>
+<div class="cover-go"><a class="go tap" href="{{ first.url | relative_url }}">{% include cta.html post=first %}</a><button class="cover-save tap" type="button" data-save="{{ first.url }}" data-title="{{ first_title | escape }}" aria-label="Save for later" aria-pressed="false">{% include icon.html name="save" %}</button></div>
+</div>
+<a class="cover-art" href="{{ first.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include art.html post=first hero=true lazy=true %}</a>
+</div>
+</section>
 
-{% assign posts = paginator.posts | default: site.posts %}
-
-<!-- role="list" needed so that `list-style: none` in Safari doesn't remove the list semantics -->
-<ul class="posts-list list-unstyled" role="list">
-  {% for post in posts %}
-  <li class="post-preview">
-    <article>
-
-      {%- capture thumbnail -%}
-        {% if post.thumbnail-img %}
-          {{ post.thumbnail-img }}
-        {% elsif post.cover-img %}
-          {% if post.cover-img.first %}
-            {{ post.cover-img[0].first.first }}
-          {% else %}
-            {{ post.cover-img }}
-          {% endif %}
-        {% else %}
-        {% endif %}
-      {% endcapture %}
-      {% assign thumbnail=thumbnail | strip %}
-
-      {% if site.feed_show_excerpt == false %}
-      {% if thumbnail != "" %}
-      <div class="post-image post-image-normal">
-        <a href="{{ post.url | absolute_url }}" aria-label="Thumbnail">
-          <img src="{{ thumbnail | absolute_url }}" alt="Post thumbnail">
-        </a>
-      </div>
-      {% endif %}
-      {% endif %}
-
-      <a href="{{ post.url | absolute_url }}">
-        <h2 class="post-title">{{ post.title | strip_html }}</h2>
-
-        {% if post.subtitle %}
-          <h3 class="post-subtitle">
-          {{ post.subtitle | strip_html }}
-          </h3>
-        {% endif %}
-      </a>
-
-      {% if post.author %}
-        <span>By <strong>{{ post.author | strip_html }}</strong></span>
-      {% endif %}
-      <p class="post-meta">
-        {% assign date_format = site.date_format | default: "%B %-d, %Y" %}
-        Posted on {{ post.date | date: date_format }}
-      </p>
-
-      {% if thumbnail != "" %}
-      <div class="post-image post-image-small">
-        <a href="{{ post.url | absolute_url }}" aria-label="Thumbnail">
-          <img src="{{ thumbnail | absolute_url }}" alt="Post thumbnail">
-        </a>
-      </div>
-      {% endif %}
-
-      {% unless site.feed_show_excerpt == false %}
-      {% if thumbnail != "" %}
-      <div class="post-image post-image-short">
-        <a href="{{ post.url | absolute_url }}" aria-label="Thumbnail">
-          <img src="{{ thumbnail | absolute_url }}" alt="Post thumbnail">
-        </a>
-      </div>
-      {% endif %}
-
-      <div class="post-entry">
-        {% assign excerpt_length = site.excerpt_length | default: 50 %}
-        {{ post.excerpt | strip_html | truncatewords: excerpt_length }}
-        {% assign excerpt_word_count = post.excerpt | number_of_words %}
-        {% if post.content != post.excerpt or excerpt_word_count > excerpt_length %}
-          <a href="{{ post.url | absolute_url }}" class="post-read-more">[Read&nbsp;More]</a>
-        {% endif %}
-      </div>
-      {% endunless %}
-
-      {% if site.feed_show_tags != false and post.tags.size > 0 %}
-      <div class="blog-tags">
-        <span>Tags:</span>
-        <!-- role="list" needed so that `list-style: none` in Safari doesn't remove the list semantics -->
-        <ul class="d-inline list-inline" role="list">
-          {% for tag in post.tags %}
-          <li class="list-inline-item">
-            <a href="{{ '/tags' | absolute_url }}#{{- tag -}}">{{- tag -}}</a>
-          </li>
-          {% endfor %}
-        </ul>
-      </div>
-      {% endif %}
-
-    </article>
-  </li>
-  {% endfor %}
+<ul class="rail" aria-label="Newest posts">
+{%- for post in site.posts limit: 4 %}
+{%- assign t = post.short-title | default: post.title | strip_html %}
+<li class="world-{% include world.html post=post %}" data-card="{{ post.url | relative_url }}">
+<div class="rail-art">{% include art.html post=post lazy=true %}</div>
+<div class="rail-say">
+<h2 class="{% include size.html text=t %}">{{ t }}</h2>
+<p>{{ post.blurb | default: post.subtitle | default: post.description | strip_html | truncate: 120 }}</p>
+<a class="go tap" href="{{ post.url | relative_url }}" aria-label="{% include cta.html post=post %}: {{ t | escape }}">{% include cta.html post=post %}</a>
+</div>
+</li>
+{%- endfor %}
 </ul>
 
-{% if paginator.total_pages > 1 %}
-<ul class="pagination main-pager">
-  {% if paginator.previous_page %}
-  <li class="page-item previous">
-    <a class="page-link" href="{{ paginator.previous_page_path | absolute_url }}">
-      <i class="fas fa-arrow-left" alt="Newer Posts"></i>
-      <span class="d-none d-sm-inline-block">Newer Posts</span>
-    </a>
-  </li>
-  {% endif %}
-  {% if paginator.next_page %}
-  <li class="page-item next">
-    <a class="page-link" href="{{ paginator.next_page_path | absolute_url }}">
-      <span class="d-none d-sm-inline-block">Older Posts</span>
-      <i class="fas fa-arrow-right" alt="Older Posts"></i>
-    </a>
-  </li>
-  {% endif %}
+<aside class="resume" id="resume" aria-label="Pick up where you left off" hidden>
+<p><span>pick up where you left off</span><a href="#"></a></p>
+<div class="resume-bar"><div><div></div></div><span></span></div>
+<button class="tap" type="button" data-do="hide-resume" aria-label="Dismiss">{% include icon.html name="close" %}</button>
+</aside>
+
+<section class="index" id="posts">
+<div class="index-head">
+<h2 class="big">every post</h2>
+<div class="filters" role="group" aria-label="Filter posts by topic">
+<button class="tap" type="button" data-filter="all" aria-pressed="true">all</button>
+{%- for s in site.sections %}
+<button class="tap" type="button" data-filter="{{ s.id }}" aria-pressed="false">{{ s.label }}</button>
+{%- endfor %}
+</div>
+</div>
+<div class="index-body">
+<div class="preview" aria-hidden="true">
+<div class="preview-art world-{% include world.html post=first %}">{% include art.html post=first lazy=true %}</div>
+<p>{{ first.blurb | default: first.subtitle | default: first.description | strip_html }}</p>
+</div>
+<ul class="rows">
+{%- for post in site.posts %}
+{%- assign t = post.short-title | default: post.title | strip_html %}
+{%- capture mins %}{% include minutes.html post=post %}{% endcapture %}
+{%- capture th %}{% include poster-src.html post=post thumb=true %}{% endcapture %}
+<li class="row world-{% include world.html post=post %}{% if forloop.first %} on{% endif %}" data-url="{{ post.url }}" data-card="{{ post.url | relative_url }}" data-section="{{ post.section }}" data-min="{{ mins }}">
+<template>{% include art.html post=post %}</template>
+<span class="row-thumb">{% if th == "" %}{% include topic-art.html topic=post.topic %}{% else %}<img src="{{ th }}" alt="" loading="lazy" decoding="async">{% endif %}</span>
+<a href="{{ post.url | relative_url }}"><span class="row-title">{{ t }}</span><span class="row-meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time>, {{ mins }} min<span class="hide-s"> read</span><span data-status></span></span></a>
+<button class="tap" type="button" data-save="{{ post.url }}" data-title="{{ t | escape }}" aria-label="Save for later: {{ t | escape }}" aria-pressed="false">{% include icon.html name="save" %}</button>
+<span hidden data-blurb>{{ post.blurb | default: post.subtitle | default: post.description | strip_html }}</span>
+</li>
+{%- endfor %}
 </ul>
-{% endif %}
+</div>
+<p class="index-more"><a href="{{ '/tags/' | relative_url }}">browse by tag</a></p>
+</section>
+
+<section class="projects" id="projects">
+<h2 class="big">play, install, explore</h2>
+{%- assign large = site.data.projects | where: "large", true %}
+<div class="proj-large">
+{%- for p in large %}{% include project.html p=p %}{% endfor %}
+</div>
+<div class="proj-small">
+{%- for p in site.data.projects %}{% unless p.large %}{% include project.html p=p %}{% endunless %}{% endfor %}
+</div>
+</section>

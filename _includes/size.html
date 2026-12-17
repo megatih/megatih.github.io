@@ -1,0 +1,1 @@
+{%- assign _n = include.text | strip_html | size -%}{%- if _n < 26 -%}t-short{%- elsif _n < 40 -%}t-mid{%- elsif _n < 64 -%}t-long{%- else -%}t-xlong{%- endif -%}

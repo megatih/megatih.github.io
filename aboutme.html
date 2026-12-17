@@ -1,0 +1,37 @@
+---
+layout: base
+title: About Me
+subtitle: Tech Enthusiast
+description: "Megat Iskandar Hashim, known on the internet as megatih: an engineer by training, a former COO, and a tech enthusiast based in Malaysia."
+stack:
+  - { name: Swift, world: peach, topics: [swift] }
+  - { name: Java, world: rose, topics: [java] }
+  - { name: Python, world: sky, topics: [python] }
+  - { name: Flutter/Dart, world: periwinkle, topics: [flutter, dart] }
+  - { name: Go, world: mint, topics: [go] }
+  - { name: Pascal, world: butter, text: "end." }
+---
+<header class="about-hero world-lavender">
+<div><h1>About Me</h1><p>Tech Enthusiast</p></div>
+<p class="about-hello">Hello! I'm <strong>Megat Iskandar Hashim</strong>, known on the internet as "megatih". I'm a tech enthusiast based in Malaysia. An electrical and electronics engineer by training, I was formerly the COO of a few public-listed companies here in Kuala Lumpur.</p>
+</header>
+
+<section class="about-part">
+<h2>Tech Stack &amp; Interests</h2>
+<div>
+<ul class="stack">
+{%- for s in page.stack %}
+<li class="world-{{ s.world }}"><span aria-hidden="true">{% for k in s.topics %}<svg viewBox="0 0 24 24" fill="{{ site.data.topics[k].color }}"><path d="{{ site.data.topics[k].path }}"/></svg>{% endfor %}{% if s.text %}<code>{{ s.text }}</code>{% endif %}</span><strong>{{ s.name }}</strong></li>
+{%- endfor %}
+</ul>
+<p class="about-ai">Currently exploring everything AI, with an interest in technical analysis of financial markets.</p>
+</div>
+</section>
+
+<section class="about-part">
+<h2>My Journey</h2>
+<div class="about-words">
+<p>I believe in continuous learning and the power of open-source software. This website serves as a documentation of my projects, learnings, and thoughts on the ever-evolving tech landscape.</p>
+<p>Feel free to <a href="{{ '/#posts' | relative_url }}">explore my posts</a> or check out my code on <a href="https://github.com/megatih">GitHub</a>.</p>
+</div>
+</section>

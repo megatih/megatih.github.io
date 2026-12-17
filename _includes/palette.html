@@ -1,0 +1,9 @@
+<dialog class="palette" id="palette" aria-label="Search and commands" data-index="{{ '/assets/data/search.json' | relative_url }}?v={{ site.time | date: '%s' }}" data-home="{{ '/' | relative_url }}">
+<div class="pal-head"><h2>search</h2><button class="tap" type="button" data-do="close-search" aria-label="Close search">{% include icon.html name="close" %}</button></div>
+<div class="pal-box"><label><span class="sr">Search posts, projects and settings</span><input type="search" id="q" placeholder="posts, projects, settings" autocomplete="off" autocapitalize="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="hits" aria-autocomplete="list"></label><button class="tap pal-close" type="button" data-do="close-search">close</button></div>
+<ul class="hits" id="hits" role="listbox" aria-label="Results"></ul>
+<p class="none" hidden>Nothing matches that. Try a project name or a topic such as “git”.</p>
+<div class="chips" aria-label="Suggestions"><button class="tap" type="button">game</button><button class="tap" type="button">guide</button><button class="tap" type="button">ai</button><button class="tap" type="button">git</button></div>
+</dialog>
+<div class="sheet-shade" data-do="close-sheet"></div>
+<p class="sr" role="status" aria-live="polite" id="say"></p>
