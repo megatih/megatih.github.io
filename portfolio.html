@@ -1,0 +1,105 @@
+---
+layout: base
+title: Portfolio
+description: "AI images, 3D renders and screenshots of the apps and games I make, in one gallery."
+share-img: /assets/img/brand/share.jpg
+---
+{%- comment -%}
+  Every picture in assets/img/portfolio/<folder>/ shows here, newest file name first.
+  Details come from _data/portfolio.yml. Small copies in thumbs/ are used for the grid when they exist.
+{%- endcomment -%}
+{%- assign pf = site.data.portfolio -%}
+{%- assign exts = ".jpg .jpeg .png .webp .avif .gif" | split: " " -%}
+{%- assign all = site.static_files | where_exp: "f", "f.path contains '/assets/img/portfolio/'" | sort: "name" | reverse -%}
+{%- capture thumbset -%}|{%- for f in all -%}{%- if f.path contains '/thumbs/' -%}{{ f.path }}|{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- capture items -%}
+{%- assign n = 0 -%}
+{%- for f in all -%}
+  {%- if f.path contains '/thumbs/' -%}{%- continue -%}{%- endif -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- unless exts contains ext -%}{%- continue -%}{%- endunless -%}
+  {%- assign parts = f.path | split: '/' -%}
+  {%- if parts.size != 6 -%}{%- continue -%}{%- endif -%}
+  {%- assign cat = pf.categories | where: "folder", parts[4] | first -%}
+  {%- unless cat -%}{%- continue -%}{%- endunless -%}
+  {%- assign d = pf.details[f.name] -%}
+  {%- assign base = f.basename -%}
+  {%- assign y = base | slice: 0, 4 | plus: 0 -%}
+  {%- capture dashes -%}{{ base | slice: 4, 1 }}{{ base | slice: 7, 1 }}{{ base | slice: 10, 1 }}{%- endcapture -%}
+  {%- if base.size > 11 and y > 1900 and dashes == '---' -%}{%- assign base = base | slice: 11, 999 -%}{%- endif -%}
+  {%- assign auto = base | replace: '-', ' ' | replace: '_', ' ' | strip -%}
+  {%- assign title = d.title | default: auto -%}
+  {%- capture tpath -%}/assets/img/portfolio/{{ cat.folder }}/thumbs/{{ f.basename }}.webp{%- endcapture -%}
+  {%- capture tkey -%}|{{ tpath }}|{%- endcapture -%}
+  {%- if thumbset contains tkey -%}{%- assign src = tpath -%}{%- else -%}{%- assign src = f.path -%}{%- endif -%}
+  {%- assign n = n | plus: 1 %}
+<li class="pf-item world-{{ cat.world }}{% if d.wide %} pf-wide{% endif %}" data-cat="{{ cat.folder }}">
+<a class="pf-link" id="{{ f.basename | slugify }}" href="{{ f.path | relative_url }}" data-full="{{ f.path | relative_url }}" data-title="{{ title | escape }}" data-label="{{ cat.label | escape }}"{% if d.caption %} data-caption="{{ d.caption | escape }}"{% endif %}{% if d.tool %} data-tool="{{ d.tool | escape }}"{% endif %}{% if d.prompt %} data-prompt="{{ d.prompt | escape }}"{% endif %}{% if d.link %} data-link="{{ d.link | relative_url }}"{% endif %}>
+<img src="{{ src | relative_url }}" alt="{{ d.alt | default: title | escape }}" loading="{% if n > 8 %}lazy{% else %}eager{% endif %}" decoding="async">
+<span class="pf-cap"><strong>{{ title | escape }}</strong><span>{{ cat.label }}{% if d.tool %} · {{ d.tool | escape }}{% endif %}</span></span>
+</a>
+</li>
+{%- endfor -%}
+{%- endcapture -%}
+{%- assign total = items | split: '<li ' | size | minus: 1 -%}
+<header class="page-hero pf-hero world-orchid">
+<h1>portfolio</h1>
+<p>AI images, 3D renders and screenshots from the apps and games I make. Click any picture to see it big, zoom in and read how it was made.</p>
+</header>
+
+<section class="pf" aria-label="Pictures">
+{%- if total > 0 %}
+<div class="pf-bar">
+<div class="filters" role="group" aria-label="Show">
+<button class="tap" type="button" data-pf-filter="all" aria-pressed="true">everything <span>{{ total }}</span></button>
+{%- for c in pf.categories %}
+{%- capture marker -%}data-cat="{{ c.folder }}"{%- endcapture -%}
+{%- assign count = items | split: marker | size | minus: 1 -%}
+{%- if count > 0 %}
+<button class="tap" type="button" data-pf-filter="{{ c.folder }}" aria-pressed="false">{{ c.label }} <span>{{ count }}</span></button>
+{%- endif %}
+{%- endfor %}
+</div>
+<button class="line-btn tap pf-play" type="button" data-pf-play>▶&#xFE0E; slideshow</button>
+</div>
+<ul class="pf-grid" id="pf-grid">
+{{ items }}
+</ul>
+{%- else %}
+<div class="pf-empty world-orchid">
+<p><strong>Pictures are on their way.</strong></p>
+<p>Put pictures in <code>assets/img/portfolio/ai</code>, <code>3d</code> or <code>apps</code> and push. They show up here on their own.</p>
+</div>
+{%- endif %}
+</section>
+
+{%- if total > 0 %}
+<dialog class="lb" id="lb" aria-label="Picture viewer">
+<img class="lb-glow" alt="" aria-hidden="true">
+<div class="lb-top">
+<p class="lb-count" aria-live="polite"></p>
+<div class="lb-tools">
+<button class="lb-btn" type="button" data-lb="play" aria-label="Play slideshow" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="lb-i-play" d="M5 3l12 7-12 7z"/><path class="lb-i-pause" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+<button class="lb-btn" type="button" data-lb="zoom" aria-label="Zoom in"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="M13 13l5 5M8.5 5.5v6M5.5 8.5h6"/></svg></button>
+<button class="lb-btn" type="button" data-lb="info" aria-label="Details" aria-pressed="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5M10 6v.01"/></svg></button>
+<a class="lb-btn" data-lb="open" target="_blank" rel="noopener" aria-label="Open full size in a new tab"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 3h6v6M17 3l-8 8M8 4H3v13h13v-5"/></svg></a>
+<button class="lb-btn" type="button" data-lb="close" aria-label="Close">{% include icon.html name="close" %}</button>
+</div>
+<div class="lb-timer"><div></div></div>
+</div>
+<div class="lb-stage">
+<img class="lb-img" alt="">
+<button class="lb-btn lb-nav lb-prev" type="button" data-lb="prev" aria-label="Previous picture"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M14 3l-8 8 8 8"/></svg></button>
+<button class="lb-btn lb-nav lb-next" type="button" data-lb="next" aria-label="Next picture"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M8 3l8 8-8 8"/></svg></button>
+</div>
+<aside class="lb-info">
+<p class="lb-label"></p>
+<h2 class="lb-title"></h2>
+<p class="lb-caption"></p>
+<div class="lb-prompt"><p><span>prompt</span><button type="button" data-lb="copy">copy</button></p><blockquote></blockquote></div>
+<a class="lb-link" href="#">read the story →</a>
+</aside>
+<ol class="lb-strip" aria-label="All pictures"></ol>
+</dialog>
+<script src="{{ '/assets/js/portfolio.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+{%- endif %}

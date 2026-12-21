@@ -8,6 +8,7 @@
 <nav class="menu" aria-label="Main">
 <a href="{{ '/#posts' | relative_url }}">posts</a>
 <a href="{{ '/#projects' | relative_url }}">projects</a>
+<a href="{{ '/portfolio/' | relative_url }}"{% if page.url == '/portfolio/' %} aria-current="page"{% endif %}>portfolio</a>
 <a href="{{ '/aboutme/' | relative_url }}"{% if page.url == '/aboutme/' %} aria-current="page"{% endif %}>about</a>
 </nav>
 <div class="tools">

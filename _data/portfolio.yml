@@ -1,0 +1,31 @@
+# The portfolio at /portfolio/.
+#
+# Add a picture: put it in the folder of its category and push. That is all.
+#   assets/img/portfolio/ai/     AI generated images
+#   assets/img/portfolio/3d/     3D renders and art
+#   assets/img/portfolio/apps/   app and game screenshots
+# jpg, jpeg, png, webp, avif and gif all work. Newest first: name files like
+# 2026-12-21-neon-harbour.webp and the title becomes "neon harbour".
+#
+# Faster loading (optional): run "python3 tools/portfolio_thumbs.py" before you
+# push. It makes small copies in a thumbs folder next to each picture, and the
+# grid uses those while the lightbox still shows the full picture.
+
+# The filter buttons. "folder" is the folder under assets/img/portfolio.
+categories:
+  - { folder: ai, label: ai images, world: orchid }
+  - { folder: 3d, label: 3d renders, world: peach }
+  - { folder: apps, label: apps and games, world: sky }
+
+# Everything below is optional. Give any picture a few details by its file name.
+# Pictures without an entry still show, titled from their file name.
+#
+# 2026-12-21-neon-harbour.webp:
+#   title: "Neon harbour"            # instead of the file name
+#   caption: "A harbour at night."   # shown in the lightbox
+#   tool: "Midjourney v8"            # what made it
+#   prompt: "a rain soaked harbour"  # AI images: shown with a copy button
+#   link: /2026-12-12-discovering-claude-code-city-block/   # "read the story"
+#   wide: true                       # takes two columns in the grid
+#   alt: "Describe the picture for screen readers"
+details:
