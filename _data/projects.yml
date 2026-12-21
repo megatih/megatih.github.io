@@ -63,3 +63,48 @@
   thumb: /assets/img/posters/charts-thumb.webp
   alt: PyMIHCharts showing a Bitcoin chart with TD Sequential
   blurb: A desktop charting tool built around TD Sequential.
+- name: Nebula Strike
+  url: https://megatih.synology.me/nebulastrike/
+  action: play
+  kind: game
+  world: orchid
+  img: /assets/img/posters/nebula-strike.webp
+  thumb: /assets/img/posters/nebula-strike-thumb.webp
+  alt: "Nebula Strike: a shielded ship flies through a neon nebula ringed by explosions"
+  blurb: A neon 3D space shooter with combos, power-ups and a boss every fifth wave.
+- name: Dicebound
+  url: https://megatih.synology.me/dicebound/
+  action: roll
+  kind: app
+  world: sky
+  img: /assets/img/posters/dicebound.webp
+  thumb: /assets/img/posters/dicebound-thumb.webp
+  alt: "Dicebound: teal and gold polyhedral dice on a star-map table"
+  blurb: A 3D dice roller with real physics, dice notation and ten settings.
+- name: Arcana
+  url: https://megatih.synology.me/arcana/
+  action: open
+  kind: app
+  world: lavender
+  img: /assets/img/posters/arcana.webp
+  thumb: /assets/img/posters/arcana-thumb.webp
+  alt: "Arcana: The Moon, The Sun and The Star dealt on purple velvet"
+  blurb: A tarot table with 12 spreads, a card library and a private journal.
+- name: Mihrab
+  url: https://megatih.synology.me/myprayertimes/
+  action: open
+  kind: app
+  world: mint
+  img: /assets/img/posters/mihrab.webp
+  thumb: /assets/img/posters/mihrab-thumb.webp
+  alt: "Mihrab: the next prayer countdown above a mosque at sunset"
+  blurb: Prayer times, Qibla and a Hijri calendar in your browser, with the maths shown.
+- name: Recon Sensors
+  url: https://megatih.synology.me/reconsensors/
+  action: try
+  kind: app
+  world: periwinkle
+  img: /assets/img/posters/recon-sensors.webp
+  thumb: /assets/img/posters/recon-sensors-thumb.webp
+  alt: "Recon Sensors: a green-on-black tactical compass"
+  blurb: Turns your phone's sensors into a spy-movie tactical display.
