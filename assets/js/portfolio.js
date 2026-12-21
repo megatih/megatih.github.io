@@ -122,6 +122,8 @@
     list = shown().map(function (x) { var d = data(x); d.index = items.indexOf(x); return d; });
     var start = Math.max(0, list.findIndex(function (d) { return d.index === items.indexOf(li); }));
     buildStrip();
+    // One picture: no arrows, strip or slideshow.
+    $$('.lb-nav, [data-lb=play]', lb).concat(strip).forEach(function (n) { n.hidden = list.length < 2; });
     var go = function () {
       if (!lb.open) lb.showModal();
       document.documentElement.style.overflow = 'hidden';
