@@ -2,9 +2,9 @@
 layout: post
 title: "Five web apps I built with AI: Recon Sensors, Nebula Strike, Mihrab, Dicebound and Arcana"
 short-title: "Five web apps I built with AI"
-subtitle: "A spy-movie sensor HUD, a neon space shooter, prayer times, 3D dice and a tarot table"
-blurb: "A spy-movie sensor HUD, a neon space shooter, prayer times, 3D dice and a tarot table. All five run in your browser."
-description: "Meet five free browser apps I built with the help of AI: Recon Sensors, Nebula Strike, Mihrab prayer times, the Dicebound 3D dice roller and the Arcana tarot table. What each one does and what makes it stand out."
+subtitle: "Live object detection, a neon space shooter, prayer times, 3D dice and a tarot table"
+blurb: "Live object detection, a neon space shooter, prayer times, 3D dice and a tarot table. All five run in your browser."
+description: "Meet five free browser apps I built with the help of AI: the Recon Sensors object detector, Nebula Strike, Mihrab prayer times, the Dicebound 3D dice roller and the Arcana tarot table. What each one does and what makes it stand out."
 section: apps
 world: sky
 cover-img: /assets/img/web-apps/share.jpg
@@ -28,21 +28,22 @@ Not every idea needs to be an App Store app. Some of my favourite projects this 
 
 ## Recon Sensors
 
-**Recon Sensors** turns your phone into the kind of tactical display you'd see in a spy film. Point it at the world and you get a live camera view with a targeting reticle and range markers, wrapped in compass, motion and audio panels in a green-on-black military style. It's a toy, not a tool, but a surprising amount of it is real.
+**Recon Sensors** points your phone's camera at the world and names what it sees, live. Version 2.1 started out as a spy-film tactical display and has grown into a real instrument panel: boxes and labels appear around objects as you move, with a compass, a tilt gauge, a sound meter, your position and the local weather alongside. All the recognition happens on your own device, so your video never leaves it.
 
 <figure>
-  <img src="{{ '/assets/img/web-apps/recon-sensors.webp' | relative_url }}" width="1440" height="810" alt="The Recon Sensors display: a reticle and range markers on the left, with compass, gyro and audio panels on the right and SCAN, THERMAL, RECORD, MAP and MENU buttons along the bottom." loading="lazy" decoding="async">
-  <figcaption>Recon Sensors on a computer with no camera, so the view is dark. On a phone, the live camera fills that space.</figcaption>
+  <img src="{{ '/assets/img/web-apps/recon-sensors.webp' | relative_url }}" width="1440" height="810" alt="Recon Sensors 2.1 playing its sample clip: a cat is boxed and labelled CAT 91% under a reticle, beside compass, gyro and audio panels, a detection readout of 30 FPS, and Eco, Balanced and Advanced mode buttons." loading="lazy" decoding="async">
+  <figcaption>The built-in sample clip, running on a computer. The Balanced model spots the cat with 91% confidence, about seven times a second.</figcaption>
 </figure>
 
 **What makes it stand out**
 
-- **It reads your phone's real sensors.** The compass uses your phone's orientation, the gyro panel shows live pitch, roll and g-force, the audio panel draws a waveform from the microphone with a rough noise level in decibels, and the status bar shows your GPS position and battery.
-- **Night vision and "thermal" modes.** A WebGL shader tints the camera green like night vision. Tap **THERMAL** for a seven-colour heat-camera look. It's a colour effect based on brightness rather than real heat sensing, but it sells the illusion.
-- **A scripted mission plays out.** Detection boxes such as "STRUCTURE 145m" appear, alerts track a "hostile signature", and **SCAN** sweeps the view. The temperature, humidity and radiation readouts are made up for atmosphere.
-- **No libraries.** It's a small app with no third-party code at all.
+- **Real object detection in the browser.** Pick how hard it looks: **Eco** knows 80 kinds of everyday object, **Balanced** knows 365 and **Advanced** knows 601. Each model is downloaded once, from 16 to 26 MB, then runs on your phone in the background so the camera stays smooth. A readout shows frames per second, scans per second and how long each scan takes, with a list of what's in view and how sure it is.
+- **Instruments that measure.** The compass shows which way the camera faces, with its accuracy and a **Realign** button. The gyro panel draws an artificial horizon with pitch, roll and g-force, and the audio panel draws the microphone's waveform with a true level in dBFS. The status bar shows GPS coordinates, altitude and battery, and a **Scene** reading tracks how bright the picture is.
+- **Live outdoor conditions.** If you allow it, it fetches the temperature, humidity, air pressure, air quality (US AQI) and PM2.5 for your area from Open-Meteo. It rounds your position to about a kilometre first, and labels the readings when they get old.
+- **Night and thermal looks.** **Night FX** and **Thermal FX** restyle the view, and the app says plainly that they're visual effects. Detection always works on the original picture.
+- **Honest about privacy.** Video, microphone audio and your exact location stay on your phone, and nothing is recorded. Each sensor has its own switch, and each permission is asked for only when you tap.
 
-It's made for a phone held sideways. It asks for camera, microphone, location and motion access, and shows a ✓ or ✗ for each one before you start. On a computer it still runs, with simulated compass and motion.
+The new look is a calm dark-blue dashboard with cyan highlights in place of the old green-on-black. It works upright or sideways, and in landscape the instruments move into a side column. No camera handy? **Play sample** runs detection on a short clip, and **Open video** runs it on a video from your own device, both with the sensors off. On a computer it works with a webcam too, though the motion instruments need a phone. The app is open source under the AGPL-3.0 licence.
 
 <p><a class="btn btn-primary" href="https://megatih.synology.me/reconsensors/" target="_blank" rel="noopener">Open Recon Sensors ↗</a></p>
 

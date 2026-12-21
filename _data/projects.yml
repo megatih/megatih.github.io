@@ -110,15 +110,15 @@
   alt: "Mihrab: the next prayer countdown above a mosque at sunset"
   blurb: Prayer times, Qibla and a Hijri calendar in your browser, with the maths shown.
 - name: Recon Sensors
-  updated: "2026-03-20 01:44"
+  updated: "2026-12-21 22:24"
   url: https://megatih.synology.me/reconsensors/
   action: try
   kind: app
   world: periwinkle
   img: /assets/img/posters/recon-sensors.webp
   thumb: /assets/img/posters/recon-sensors-thumb.webp
-  alt: "Recon Sensors: a green-on-black tactical compass"
-  blurb: Turns your phone's sensors into a spy-movie tactical display.
+  alt: "Recon Sensors 2.1: a radar scope beside detection mode and sensor switches"
+  blurb: Live object detection in your browser, with compass, motion, sound and weather readouts.
 - name: Parsec Merchant
   updated: "2026-12-19 20:54"
   url: /2026-12-19-introducing-parsec-merchant-for-mac/#download-and-install
