@@ -1,6 +1,6 @@
 # The "play, install, explore" showcase on the home page, and in search.
 # Cards are sorted by "updated", newest first: the date you last changed the project,
-# written "YYYY-MM-DD" (add a time, "YYYY-MM-DD HH:MM", to order two on the same day).
+# written "YYYY-MM-DD" in Kuala Lumpur time (add "HH:MM" to order two on the same day).
 # The two newest get the big cards at the top.
 - name: Dead Shift
   updated: "2026-12-13 19:40"
@@ -38,7 +38,7 @@
   alt: "Linden Av: a 3D city block at night, cut open to show the subway"
   blurb: A living 3D city block, cut open to its subway.
 - name: c3d-mcp
-  updated: "2026-12-17"
+  updated: "2026-12-17 10:32"
   url: https://github.com/megatih/c3d-mcp
   action: install
   kind: tool
@@ -50,7 +50,7 @@
   alt: A purple cyberpunk building made in Cheetah3D
   blurb: Tell an AI what to build and watch it appear in Cheetah3D.
 - name: My Prayer Times
-  updated: "2026-06-16"
+  updated: "2026-06-16 11:57"
   url: /my-prayer-times/
   action: install
   kind: app
@@ -60,7 +60,7 @@
   alt: "My Prayer Times: the app icon and its Today screen"
   blurb: A free iPhone and iPad app with prayer times, tahrim and Qibla.
 - name: PyMIHCharts
-  updated: "2026-01-12"
+  updated: "2026-01-12 14:02"
   url: https://github.com/megatih/PyMIHCharts
   action: install
   kind: app
@@ -70,7 +70,7 @@
   alt: PyMIHCharts showing a Bitcoin chart with TD Sequential
   blurb: A desktop charting tool built around TD Sequential.
 - name: Nebula Strike
-  updated: "2026-12-07"
+  updated: "2026-12-08 07:23"
   url: https://megatih.synology.me/nebulastrike/
   action: play
   kind: game
@@ -80,7 +80,7 @@
   alt: "Nebula Strike: a shielded ship flies through a neon nebula ringed by explosions"
   blurb: A neon 3D space shooter with combos, power-ups and a boss every fifth wave.
 - name: Dicebound
-  updated: "2026-12-15"
+  updated: "2026-12-15 20:06"
   url: https://megatih.synology.me/dicebound/
   action: roll
   kind: app
@@ -90,7 +90,7 @@
   alt: "Dicebound: teal and gold polyhedral dice on a star-map table"
   blurb: A 3D dice roller with real physics, dice notation and ten settings.
 - name: Arcana
-  updated: "2026-12-19"
+  updated: "2026-12-20 03:04"
   url: https://megatih.synology.me/arcana/
   action: open
   kind: app
@@ -100,7 +100,7 @@
   alt: "Arcana: The Moon, The Sun and The Star dealt on purple velvet"
   blurb: A tarot table with 12 spreads, a card library and a private journal.
 - name: Mihrab
-  updated: "2026-12-14"
+  updated: "2026-12-14 22:18"
   url: https://megatih.synology.me/myprayertimes/
   action: open
   kind: app
@@ -110,7 +110,7 @@
   alt: "Mihrab: the next prayer countdown above a mosque at sunset"
   blurb: Prayer times, Qibla and a Hijri calendar in your browser, with the maths shown.
 - name: Recon Sensors
-  updated: "2026-03-19"
+  updated: "2026-03-20 01:44"
   url: https://megatih.synology.me/reconsensors/
   action: try
   kind: app
@@ -119,3 +119,14 @@
   thumb: /assets/img/posters/recon-sensors-thumb.webp
   alt: "Recon Sensors: a green-on-black tactical compass"
   blurb: Turns your phone's sensors into a spy-movie tactical display.
+- name: Parsec Merchant
+  updated: "2026-12-19 20:54"
+  url: /2026-12-19-introducing-parsec-merchant-for-mac/#download-and-install
+  action: download
+  kind: game
+  world: periwinkle
+  img: /assets/img/posters/parsec-merchant.webp
+  thumb: /assets/img/posters/parsec-merchant-thumb.webp
+  pos: 46% 50%
+  alt: "Parsec Merchant: a freighter docked at a space port under gantry cranes"
+  blurb: A free space trading game for Apple silicon Macs. Save up for a moon.
