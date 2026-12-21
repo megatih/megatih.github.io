@@ -97,6 +97,7 @@
 
   function show(i, dir) {
     at = (i + list.length) % list.length;
+    lb.scrollTop = lb.scrollLeft = 0;
     var d = list[at];
     resetZoom();
     img.classList.remove('enter-next', 'enter-prev');
@@ -112,7 +113,10 @@
     var ln = $('.lb-link', lb); ln.hidden = !d.link; if (d.link) ln.href = d.link;
     $('[data-lb=open]', lb).href = d.full;
     $$('button', strip).forEach(function (b, n) { b.setAttribute('aria-current', String(n === at)); });
-    var cur = strip.children[at]; if (cur) cur.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+    // Scroll only the strip. scrollIntoView also scrolls the dialog in Safari,
+    // which pushes the picture out of the window.
+    var cur = strip.children[at];
+    if (cur) strip.scrollTo({ left: cur.offsetLeft - (strip.clientWidth - cur.offsetWidth) / 2, behavior: calm.matches ? 'auto' : 'smooth' });
     [1, -1].forEach(function (k) { var n = list[(at + k + list.length) % list.length]; if (n) (new Image()).src = n.full; });
     try { history.replaceState({ lb: true }, '', '#' + d.id); } catch (e) {}
     if (timer) restartTimer();
