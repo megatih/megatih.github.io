@@ -80,3 +80,19 @@ layout: base
 {%- for p in site.data.projects %}{% unless p.large %}{% include project.html p=p %}{% endunless %}{% endfor %}
 </div>
 </section>
+
+{%- capture pf_all %}{% include portfolio-items.html home=true %}{% endcapture -%}
+{%- assign pf_total = pf_all | split: '<li ' | size | minus: 1 -%}
+{%- if pf_total > 0 %}
+{%- capture pf_tiles %}{% include portfolio-items.html home=true limit=4 %}{% endcapture %}
+<section class="pfh" id="portfolio">
+<div class="pfh-head">
+<h2 class="big">portfolio</h2>
+<a class="index-more" href="{{ '/portfolio/' | relative_url }}">see all {{ pf_total }} pictures</a>
+</div>
+<ul class="pfh-grid">
+{{ pf_tiles }}
+<li class="pfh-more world-orchid"><a class="tap" href="{{ '/portfolio/' | relative_url }}"><strong>see all {{ pf_total }}</strong><span>AI images, 3D renders and screenshots, with a viewer you can zoom and swipe</span><em>open the portfolio →</em></a></li>
+</ul>
+</section>
+{%- endif %}

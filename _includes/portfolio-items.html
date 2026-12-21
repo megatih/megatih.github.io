@@ -1,0 +1,41 @@
+{%- comment -%}
+  The portfolio pictures, newest file name first: every picture in assets/img/portfolio/<folder>/.
+  Details come from _data/portfolio.yml, and small copies in thumbs/ are used when they exist.
+  home=true gives the home page tiles, limit=4 stops after four pictures.
+{%- endcomment -%}
+{%- assign pf = site.data.portfolio -%}
+{%- assign exts = ".jpg .jpeg .png .webp .avif .gif" | split: " " -%}
+{%- assign all = site.static_files | where_exp: "f", "f.path contains '/assets/img/portfolio/'" | sort: "name" | reverse -%}
+{%- capture thumbset -%}|{%- for f in all -%}{%- if f.path contains '/thumbs/' -%}{{ f.path }}|{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign n = 0 -%}
+{%- for f in all -%}
+  {%- if f.path contains '/thumbs/' -%}{%- continue -%}{%- endif -%}
+  {%- assign ext = f.extname | downcase -%}
+  {%- unless exts contains ext -%}{%- continue -%}{%- endunless -%}
+  {%- assign parts = f.path | split: '/' -%}
+  {%- if parts.size != 6 -%}{%- continue -%}{%- endif -%}
+  {%- assign cat = pf.categories | where: "folder", parts[4] | first -%}
+  {%- unless cat -%}{%- continue -%}{%- endunless -%}
+  {%- assign d = pf.details[f.name] -%}
+  {%- assign base = f.basename -%}
+  {%- assign y = base | slice: 0, 4 | plus: 0 -%}
+  {%- capture dashes -%}{{ base | slice: 4, 1 }}{{ base | slice: 7, 1 }}{{ base | slice: 10, 1 }}{%- endcapture -%}
+  {%- if base.size > 11 and y > 1900 and dashes == '---' -%}{%- assign base = base | slice: 11, 999 -%}{%- endif -%}
+  {%- assign auto = base | replace: '-', ' ' | replace: '_', ' ' | strip -%}
+  {%- assign title = d.title | default: auto -%}
+  {%- capture tpath -%}/assets/img/portfolio/{{ cat.folder }}/thumbs/{{ f.basename }}.webp{%- endcapture -%}
+  {%- capture tkey -%}|{{ tpath }}|{%- endcapture -%}
+  {%- if thumbset contains tkey -%}{%- assign src = tpath -%}{%- else -%}{%- assign src = f.path -%}{%- endif -%}
+  {%- assign n = n | plus: 1 -%}
+  {%- if include.limit and n > include.limit -%}{%- break -%}{%- endif %}
+{%- if include.home %}
+<li class="pfh-tile world-{{ cat.world }}"><a href="{{ '/portfolio/' | relative_url }}#{{ f.basename | slugify }}"><img src="{{ src | relative_url }}" alt="{{ d.alt | default: title | escape }}" loading="lazy" decoding="async"><span class="pf-cap"><strong>{{ title | escape }}</strong><span>{{ cat.label }}{% if d.tool %} · {{ d.tool | escape }}{% endif %}</span></span></a></li>
+{%- else %}
+<li class="pf-item world-{{ cat.world }}{% if d.wide %} pf-wide{% endif %}" data-cat="{{ cat.folder }}">
+<a class="pf-link" id="{{ f.basename | slugify }}" href="{{ f.path | relative_url }}" data-full="{{ f.path | relative_url }}" data-title="{{ title | escape }}" data-label="{{ cat.label | escape }}"{% if d.caption %} data-caption="{{ d.caption | escape }}"{% endif %}{% if d.tool %} data-tool="{{ d.tool | escape }}"{% endif %}{% if d.prompt %} data-prompt="{{ d.prompt | escape }}"{% endif %}{% if d.link %} data-link="{{ d.link | relative_url }}"{% endif %}>
+<img src="{{ src | relative_url }}" alt="{{ d.alt | default: title | escape }}" loading="{% if n > 8 %}lazy{% else %}eager{% endif %}" decoding="async">
+<span class="pf-cap"><strong>{{ title | escape }}</strong><span>{{ cat.label }}{% if d.tool %} · {{ d.tool | escape }}{% endif %}</span></span>
+</a>
+</li>
+{%- endif %}
+{%- endfor -%}
