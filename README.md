@@ -26,6 +26,22 @@ With none of the optional lines, a post uses its cover image on lavender, or a p
 
 More control, when you want it: `poster` (a picture to use instead of `cover-img`), `poster-pos` (which part to keep in view, such as `"70% 50%"`), `framed: true` (a coloured mat around a photo), `thumb` (a small version for lists), `blurb` (the home page line) and `cta` (the button, such as `read and play`).
 
+## Add to the portfolio
+
+Put a picture in the folder of its category and push. It appears at `/portfolio/` on its own.
+
+| Folder | Filter button |
+|---|---|
+| `assets/img/portfolio/ai` | ai images |
+| `assets/img/portfolio/3d` | 3d renders |
+| `assets/img/portfolio/apps` | apps and games |
+
+- jpg, png, webp, avif and gif all work. Keep each picture under about 8 MB.
+- Newest first: name files like `2026-12-21-neon-harbour.webp` and the title becomes "neon harbour".
+- Captions, the tool you used, an AI prompt (with a copy button), a link to a post and wide tiles are optional. Add them by file name in `_data/portfolio.yml`.
+- For a faster grid, run `python3 tools/portfolio_thumbs.py` before you push (it needs `pip install Pillow`). It makes small copies in a `thumbs` folder, and the viewer still shows your originals.
+- Link straight to a picture with `/portfolio/#its-file-name`, or to a category with `/portfolio/#ai`.
+
 ## Where things are
 
 | | |
@@ -34,8 +50,10 @@ More control, when you want it: `poster` (a picture to use instead of `cover-img
 | `_data/projects.yml` | the "play, install, explore" cards |
 | `_data/topics.yml` | official logos for posters |
 | `aboutme.html` | the about page |
+| `portfolio.html`, `_data/portfolio.yml` | the portfolio page and its categories and captions |
 | `assets/css/site.css` | colours, type and layout |
 | `assets/js/site.js` | search, saved posts, resume reading, comfort settings |
+| `assets/js/portfolio.js` | the portfolio grid and picture viewer |
 | `assets/games`, `cityblock` | the games and the 3D city block, separate from the theme |
 | `my-prayer-times` | app page, privacy policy and support. The App Store links to these, so keep their addresses. |
 

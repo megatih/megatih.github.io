@@ -61,3 +61,4 @@ exclude:
   - LICENSE
   - README.md
   - vendor
+  - tools

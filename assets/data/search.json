@@ -15,5 +15,6 @@ layout: null
 {%- assign privacy = site.html_pages | where_exp: "p", "p.kind == 'app'" -%}
 {%- for p in privacy -%}{"t":{{ p.title | jsonify }},"u":{{ p.url | relative_url | jsonify }},"k":"page","w":"mint","i":{{ '/assets/img/posters/prayer-thumb.webp' | relative_url | jsonify }},"s":{{ p.subtitle | jsonify }}},{%- endfor -%}
 {"t":"about me","u":{{ '/aboutme/' | relative_url | jsonify }},"k":"page","w":"lavender","y":"m","s":"megat iskandar hashim"},
+{"t":"portfolio","u":{{ '/portfolio/' | relative_url | jsonify }},"k":"page","w":"orchid","y":"▦","s":"gallery ai images 3d renders screenshots art"},
 {"t":"browse by tag","u":{{ '/tags/' | relative_url | jsonify }},"k":"page","w":"butter","y":"#","s":"topics"}
 ]

@@ -6,8 +6,9 @@
 <button class="tap" type="button" data-do="share">{% include icon.html name="share" %}<span data-share-label>share</span></button>
 </nav>
 {%- else %}
-<nav class="tabs" aria-label="Quick actions">
+<nav class="tabs tabs-4" aria-label="Quick actions">
 <a class="tap" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% include mark.html %}home</a>
+<a class="tap" href="{{ '/portfolio/' | relative_url }}"{% if page.url == '/portfolio/' %} aria-current="page"{% endif %}>{% include icon.html name="gallery" %}portfolio</a>
 <button class="tap" type="button" data-do="search">{% include icon.html name="search" %}search</button>
 <a class="tap" href="{{ '/saved/' | relative_url }}"{% if page.url == '/saved/' %} aria-current="page"{% endif %}>{% include icon.html name="save" %}<span>saved <span data-saved-count hidden></span></span></a>
 </nav>
