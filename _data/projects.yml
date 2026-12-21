@@ -1,11 +1,13 @@
 # The "play, install, explore" showcase on the home page, and in search.
-# large: true gives a project one of the two big cards at the top.
+# Cards are sorted by "updated", newest first: the date you last changed the project,
+# written "YYYY-MM-DD" (add a time, "YYYY-MM-DD HH:MM", to order two on the same day).
+# The two newest get the big cards at the top.
 - name: Dead Shift
+  updated: "2026-12-13 19:40"
   url: /assets/games/dead-shift/index.html
   action: play
   kind: game
   world: rose
-  large: true
   framed: true
   img: /assets/img/posters/dead.webp
   thumb: /assets/img/posters/dead-thumb.webp
@@ -13,17 +15,18 @@
   alt: "Dead Shift: a zombie conductor lunges from a subway platform"
   blurb: A horror rail shooter through an abandoned subway. Try it with gyro aiming.
 - name: Ashen Vow
+  updated: "2026-12-13 07:55"
   url: /assets/games/ashen-vow/index.html
   action: play
   kind: game
   world: pink
-  large: true
   framed: true
   img: /assets/img/posters/ashen.webp
   thumb: /assets/img/posters/ashen-thumb.webp
   alt: "Ashen Vow: a red-cloaked knight fights in a stone arena"
   blurb: A twin-stick shooter with a red-cloaked knight and five waves of enemies.
 - name: Linden Av
+  updated: "2026-12-12 18:47"
   url: /cityblock/
   action: explore
   kind: 3d scene
@@ -35,6 +38,7 @@
   alt: "Linden Av: a 3D city block at night, cut open to show the subway"
   blurb: A living 3D city block, cut open to its subway.
 - name: c3d-mcp
+  updated: "2026-12-17"
   url: https://github.com/megatih/c3d-mcp
   action: install
   kind: tool
@@ -46,6 +50,7 @@
   alt: A purple cyberpunk building made in Cheetah3D
   blurb: Tell an AI what to build and watch it appear in Cheetah3D.
 - name: My Prayer Times
+  updated: "2026-06-16"
   url: /my-prayer-times/
   action: install
   kind: app
@@ -55,6 +60,7 @@
   alt: "My Prayer Times: the app icon and its Today screen"
   blurb: A free iPhone and iPad app with prayer times, tahrim and Qibla.
 - name: PyMIHCharts
+  updated: "2026-01-12"
   url: https://github.com/megatih/PyMIHCharts
   action: install
   kind: app
@@ -63,3 +69,53 @@
   thumb: /assets/img/posters/charts-thumb.webp
   alt: PyMIHCharts showing a Bitcoin chart with TD Sequential
   blurb: A desktop charting tool built around TD Sequential.
+- name: Nebula Strike
+  updated: "2026-12-07"
+  url: https://megatih.synology.me/nebulastrike/
+  action: play
+  kind: game
+  world: orchid
+  img: /assets/img/posters/nebula-strike.webp
+  thumb: /assets/img/posters/nebula-strike-thumb.webp
+  alt: "Nebula Strike: a shielded ship flies through a neon nebula ringed by explosions"
+  blurb: A neon 3D space shooter with combos, power-ups and a boss every fifth wave.
+- name: Dicebound
+  updated: "2026-12-15"
+  url: https://megatih.synology.me/dicebound/
+  action: roll
+  kind: app
+  world: sky
+  img: /assets/img/posters/dicebound.webp
+  thumb: /assets/img/posters/dicebound-thumb.webp
+  alt: "Dicebound: teal and gold polyhedral dice on a star-map table"
+  blurb: A 3D dice roller with real physics, dice notation and ten settings.
+- name: Arcana
+  updated: "2026-12-19"
+  url: https://megatih.synology.me/arcana/
+  action: open
+  kind: app
+  world: lavender
+  img: /assets/img/posters/arcana.webp
+  thumb: /assets/img/posters/arcana-thumb.webp
+  alt: "Arcana: The Moon, The Sun and The Star dealt on purple velvet"
+  blurb: A tarot table with 12 spreads, a card library and a private journal.
+- name: Mihrab
+  updated: "2026-12-14"
+  url: https://megatih.synology.me/myprayertimes/
+  action: open
+  kind: app
+  world: mint
+  img: /assets/img/posters/mihrab.webp
+  thumb: /assets/img/posters/mihrab-thumb.webp
+  alt: "Mihrab: the next prayer countdown above a mosque at sunset"
+  blurb: Prayer times, Qibla and a Hijri calendar in your browser, with the maths shown.
+- name: Recon Sensors
+  updated: "2026-03-19"
+  url: https://megatih.synology.me/reconsensors/
+  action: try
+  kind: app
+  world: periwinkle
+  img: /assets/img/posters/recon-sensors.webp
+  thumb: /assets/img/posters/recon-sensors-thumb.webp
+  alt: "Recon Sensors: a green-on-black tactical compass"
+  blurb: Turns your phone's sensors into a spy-movie tactical display.

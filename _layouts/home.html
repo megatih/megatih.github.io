@@ -72,12 +72,12 @@ layout: base
 
 <section class="projects" id="projects">
 <h2 class="big">play, install, explore</h2>
-{%- assign large = site.data.projects | where: "large", true %}
+{%- assign by_date = site.data.projects | sort: "updated" | reverse %}
 <div class="proj-large">
-{%- for p in large %}{% include project.html p=p %}{% endfor %}
+{%- for p in by_date limit: 2 %}{% include project.html p=p %}{% endfor %}
 </div>
 <div class="proj-small">
-{%- for p in site.data.projects %}{% unless p.large %}{% include project.html p=p %}{% endunless %}{% endfor %}
+{%- for p in by_date offset: 2 %}{% include project.html p=p %}{% endfor %}
 </div>
 </section>
 
