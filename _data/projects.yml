@@ -142,3 +142,15 @@
   pos: 48% 50%
   alt: "Lava Lamp: glowing red and orange wax drifting in purple liquid on a wooden table"
   blurb: A 3D lava lamp with real fluid physics. Stir it, heat it, or switch off gravity.
+- name: Dawn Relay
+  updated: "2026-12-28 13:30"
+  url: /2026-12-28-building-dawn-relay-with-blood-and-codex/#download-and-install
+  action: download
+  kind: game
+  world: butter
+  framed: true
+  img: /assets/img/posters/dawn-relay.webp
+  thumb: /assets/img/posters/dawn-relay-thumb.webp
+  pos: 50% 50%
+  alt: A shielded squad firing at the Swarm Queen over a road lined with glowing crystals
+  blurb: A free 3D sci-fi squad shooter for Apple silicon Macs. Build your colony and fight your way through 25 missions.
