@@ -160,7 +160,11 @@ Four of those five missing stars were on sabotage missions. The squad destroyed 
 
 ## Download and install
 
-[Dawn Relay is free and open source](https://github.com/megatih/dawn-relay). You’ll need **a Mac with Apple silicon running macOS 15 or later**. The download is about 19 MB and the game runs offline.
+[Dawn Relay is free and open source](https://github.com/megatih/dawn-relay). You can [play Dawn Relay in your browser](https://megatih.synology.me/dawnrelay/) without installing anything. It should work in any modern browser that supports **WebGPU** and has hardware acceleration enabled.
+
+It even runs on my iPhone 12 Pro Max, though the frame rate is low. It plays smoothly on my iPad Pro M4 and in modern browsers on desktops and laptops.
+
+For the offline version, you’ll need **a Mac with Apple silicon running macOS 15 or later**. The download is about 19 MB.
 
 <p class="text-center">
   <a class="btn btn-primary" href="https://github.com/megatih/dawn-relay/releases/download/v4.3.0/Dawn-Relay.zip">Download Dawn Relay 4.3.0</a>
