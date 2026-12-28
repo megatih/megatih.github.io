@@ -65,7 +65,7 @@ Your squad fires automatically. Steer with the mouse or the A and D keys. That l
   <figcaption>First Light. Three more soldiers or four more points of damage?</figcaption>
 </figure>
 
-I’d take the three soldiers here. Ask me again when I have 22. The squad can only hold 24, so now I’d get two. And if I’ve just lost my medic I’ll be looking for a specialist gate.
+I’d take the three soldiers here. Ask me again when I have 21. The squad can only hold 24, so now I’d get three. And if I’ve just lost my medic I’ll be looking for a specialist gate.
 
 Here’s what else you can do.
 
@@ -101,13 +101,19 @@ By then, some of my aliens had developed a rather peculiar habit. Their mouths w
 
 ## Why are the rocks overtaking me?
 
-For version 3.1 I asked Codex to use [Bloodshot](https://github.com/anomalyco/bloodshot) to rebuild the models. The big aliens got articulated jaws and jointed legs. Then I watched their feet. Some seemed to float above the road. Others walked quite happily off the edge.
+For version 3.1 I asked Codex to use [Bloodshot](https://github.com/anomalyco/bloodshot) to rebuild the models.
+
+> **What is Bloodshot?**
+>
+> [Bloodshot](https://github.com/anomalyco/bloodshot) is an open-source filmmaking toolkit written in Blood. You can build 3D models, animate a scene, light it and even mix the soundtrack, all in code. For Dawn Relay, I used its modelling tools to make 151 reusable parts, each with three levels of detail.
+
+The big aliens got articulated jaws and jointed legs. Then I watched their feet. Some seemed to float above the road. Others walked quite happily off the edge.
 
 Then I noticed the rocks. Should a rock on the road be moving?
 
-Yes! The road moves under the squad. But my rocks were travelling **2.4 times as fast as the road**. They even kept moving during a freeze pulse.
+No! The road moves under the squad. But my rocks were travelling **2.4 times as fast as the road**. They even kept moving during a freeze pulse.
 
-Once the rocks moved with the paving and the aliens’ feet stayed planted during each step, the road finally looked like something solid they were all standing on.
+Once the rocks stopped moving with the paving and the aliens’ feet stayed planted during each step, the road finally looked like something solid they were all standing on.
 
 For version 4.0 I wanted the colony to look like a frontier aerospace outpost. I chose ceramic panels, exposed titanium, dark glass and amber markings. I asked for a river on the outskirts and a camera I could move around to inspect the buildings.
 
