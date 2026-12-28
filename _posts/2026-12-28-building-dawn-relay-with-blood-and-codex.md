@@ -18,6 +18,8 @@ cta: read and download
 tags: [Blood, Bloodshot, Codex, AI, Game Development, Metal, macOS]
 ---
 
+> **[LATEST UPDATE: Play DAWN RELAY in your browser!](https://megatih.synology.me/dawnrelay/)**
+
 Yesterday, while watching a few videos on YouTube, I came across a programming language called [Blood](https://blood-lang.org/). I decided to give it a try.
 
 What caught my attention was the promise of more efficient development with coding agents. The timing was perfect.
