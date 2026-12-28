@@ -1,12 +1,13 @@
 ---
 layout: post
 title: "Cheetah3D Meets AI"
+share-title: "Cheetah3D Meets AI with c3d-mcp for Mac"
 subtitle: "Introducing c3d-mcp: tell an AI what to build, and watch it appear in Cheetah3D"
 cover-img: /assets/img/c3d-mcp/cover.jpg
 thumbnail-img: /assets/img/c3d-mcp/cyberpunk-cheetah-final.jpg
 share-img: /assets/img/c3d-mcp/cover.jpg
 tags: [cheetah3d, mcp, ai, 3d, macos, claude, codex, antigravity, projects]
-description: "c3d-mcp lets an AI assistant build, light and render scenes inside Cheetah3D on your Mac. A friendly guide with a one-download Mac app and three benchmark scenes: a Cornell Box, a Cyberpunk Diorama and a Macross YF-19 fighter jet."
+description: "Install c3d-mcp on your Mac and use an AI assistant to build, light and render scenes in Cheetah3D. Try the Cornell Box and two more examples."
 comments: true
 blurb: "Tell an AI what to build, and watch it appear in Cheetah3D."
 section: apps

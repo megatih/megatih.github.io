@@ -17,3 +17,5 @@ jobs:
           JEKYLL_ENV: production
           PAGES_REPO_NWO: ${{ github.repository }}
           JEKYLL_GITHUB_TOKEN: ${{ github.token }}
+      - name: Check sitemap, verification and search metadata
+        run: bundle exec ruby tools/check-seo.rb

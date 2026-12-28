@@ -6,7 +6,7 @@ date: 2025-10-29
 categories: [SBC, Ubuntu, Khadas]
 tags: [Khadas Edge2, Ubuntu 24.04, ARM64, SBC, Setup Guide]
 author: megatih
-description: "Step-by-step guide to setting up Ubuntu 24.04 on the Khadas Edge2 ARM64 SBC — covering system configuration, developer tools, Java, Go, Python, VS Code, and AI tooling on the RK3588."
+description: "Set up Ubuntu 24.04 on a Khadas Edge2 ARM64 board. Install Firefox, VS Code, Java, Go and Python, then configure tools for AI and game development."
 short-title: "Ubuntu 24.04 on the Khadas Edge2"
 blurb: "Using the Khadas Edge2 for serious work and development."
 section: guides

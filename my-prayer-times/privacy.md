@@ -2,6 +2,7 @@
 layout: page
 title: My Prayer Times Privacy Policy
 subtitle: Effective June 15, 2026
+description: "Learn how My Prayer Times uses location, stores preferences and widget data on your device, and handles notifications."
 permalink: /my-prayer-times/privacy/
 ---
 

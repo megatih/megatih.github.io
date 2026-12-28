@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Building Dawn Relay with Blood and Codex"
+share-title: "Building Dawn Relay, a 3D Mac Game, with Blood and Codex"
 short-title: "Building Dawn Relay"
 subtitle: "How running out of ChatGPT tokens led me to build a 3D sci-fi game for the Mac"
 blurb: "I wanted to see how far my ChatGPT allowance would take me. I ended up with 25 missions and a colony to defend."

@@ -1,0 +1,33 @@
+{%- comment -%}Use the same title, description and URL as the HTML head.{%- endcomment -%}
+{%- capture metadata -%}
+{
+  "@context": "https://schema.org",
+  {%- if page.id %}
+  "@type": "BlogPosting",
+  "headline": {{ plain_title | jsonify }},
+  "image": {{ share | absolute_url | jsonify }},
+  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
+  {%- if page.last_modified_at %}
+  "dateModified": {{ page.last_modified_at | date_to_xmlschema | jsonify }},
+  {%- endif %}
+  "mainEntityOfPage": {{ canonical | jsonify }},
+  {%- else %}
+  "@type": "WebSite",
+  "name": {{ site.title | jsonify }},
+  {%- endif %}
+  "url": {{ canonical | jsonify }},
+  "description": {{ desc | jsonify }},
+  "author": {
+    "@type": "Person",
+    "@id": {{ '/aboutme/#author' | absolute_url | jsonify }},
+    "name": {{ site.author_name | jsonify }},
+    "alternateName": {{ site.author | jsonify }},
+    "url": {{ '/aboutme/' | absolute_url | jsonify }}
+    {%- if page.url == "/" -%}
+    {%- assign profiles = site.elsewhere | where_exp: 'link', "link.url contains 'https://'" | map: 'url' -%},
+    "sameAs": {{ profiles | jsonify }}
+    {%- endif %}
+  }
+}
+{%- endcapture -%}
+<script type="application/ld+json">{{ metadata | replace: '<', '\u003c' }}</script>

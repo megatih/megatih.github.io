@@ -4,7 +4,7 @@
 # The two newest get the big cards at the top.
 - name: Dead Shift
   updated: "2026-12-13 19:40"
-  url: /assets/games/dead-shift/index.html
+  url: /assets/games/dead-shift/
   action: play
   kind: game
   world: rose
@@ -16,7 +16,7 @@
   blurb: A horror rail shooter through an abandoned subway. Try it with gyro aiming.
 - name: Ashen Vow
   updated: "2026-12-13 07:55"
-  url: /assets/games/ashen-vow/index.html
+  url: /assets/games/ashen-vow/
   action: play
   kind: game
   world: pink
