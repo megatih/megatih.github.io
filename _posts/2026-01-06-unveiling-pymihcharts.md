@@ -1,12 +1,13 @@
 ---
 layout: post
 title: Unveiling PyMIHCharts
+share-title: "PyMIHCharts, an Open Source Python App for TD Sequential Charts"
 subtitle: A Professional Technical Analysis Tool for the Desktop
 cover-img: https://raw.githubusercontent.com/megatih/PyMIHCharts/main/PyMIHCharts_Screenshot_Lilac.png
 thumbnail-img: https://raw.githubusercontent.com/megatih/PyMIHCharts/main/PyMIHCharts_Screenshot_Lilac.png
 share-img: https://raw.githubusercontent.com/megatih/PyMIHCharts/main/PyMIHCharts_Screenshot_Lilac.png
 tags: [python, finance, technical-analysis, pyside6, projects]
-description: "Introducing PyMIHCharts — an open-source Python/PySide6 desktop app for TD Sequential technical analysis with smooth custom charting and yfinance stock data integration."
+description: "Explore TD Sequential charts on the desktop with PyMIHCharts, my open source Python app built with PySide6 and yfinance."
 comments: true
 blurb: "A technical analysis tool for the desktop."
 section: apps

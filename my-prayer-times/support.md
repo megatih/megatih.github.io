@@ -2,6 +2,7 @@
 layout: page
 title: My Prayer Times Support
 subtitle: Help, troubleshooting, and feedback
+description: "Troubleshoot location, prayer times, Qibla and notification issues in My Prayer Times. Get help in English or Bahasa Melayu."
 permalink: /my-prayer-times/support/
 ---
 

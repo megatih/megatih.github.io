@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Introducing Parsec Merchant for Mac, my homage to Space Trader"
+share-title: "Parsec Merchant, a Free Space Trading Game for Mac"
 short-title: "Introducing Parsec Merchant"
 subtitle: "From my Palm V to the Mac, still saving up for a moon"
 blurb: "I made a free Mac game in honour of Space Trader. Come and try a trade that looks like a terrible idea."

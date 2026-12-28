@@ -1,7 +1,9 @@
 ---
 layout: post
 title: "From a gameplay clip to Ashen Vow with Codex and GPT‑6.3 Astra"
+share-title: "Building Ashen Vow, a Browser Shooter, with Codex"
 subtitle: "What I learned by building a twin-stick shooter and asking one more question"
+description: "Play Ashen Vow, a twin-stick shooter I made with Codex from a gameplay clip. See the prompts I used and how much of my Plus allowance it took."
 cover-img: /assets/img/ashen-vow/cover.jpg
 thumbnail-img: /assets/img/ashen-vow/cover.jpg
 share-img: /assets/img/ashen-vow/cover.jpg
@@ -28,8 +30,8 @@ I started with an empty folder and an X clip of *KILL KNIGHT*. I wanted to see h
 
 Click **Begin** inside the game. Move with **WASD**, aim and hold **left click** to fire, press **Space** to dash, **right-click** to slash, or press **Q** when Wrath is ready. If you’re using a DualSense, press **✕** to start, move and fire with the two sticks, and use **L2** to dash, **R2** to slash and **△** for Wrath. **Options** opens the pause menu. On touchscreens, drag on the left to move and on the right to fire.
 
-<p><a href="{{ '/assets/games/ashen-vow/index.html' | relative_url }}" target="_blank" rel="noopener"><strong>Open the full-size game in a new tab ↗</strong></a> · The full-size view gives you more room and is a good place to start with a controller.</p>
-<iframe title="Play Ashen Vow" src="{{ '/assets/games/ashen-vow/index.html' | relative_url }}" loading="lazy" allow="gamepad; fullscreen; autoplay" allowfullscreen style="display: block; width: 100%; height: clamp(350px, 54vw, 650px); border: 0; border-radius: .45rem; background: #0c0c15;"></iframe>
+<p><a href="{{ '/assets/games/ashen-vow/' | relative_url }}" target="_blank" rel="noopener"><strong>Open the full-size game in a new tab ↗</strong></a> · The full-size view gives you more room and is a good place to start with a controller.</p>
+<iframe title="Play Ashen Vow" src="{{ '/assets/games/ashen-vow/' | relative_url }}" loading="lazy" allow="gamepad; fullscreen; autoplay" allowfullscreen style="display: block; width: 100%; height: clamp(350px, 54vw, 650px); border: 0; border-radius: .45rem; background: #0c0c15;"></iframe>
 
 ## What I actually asked Codex
 

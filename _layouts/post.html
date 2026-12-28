@@ -11,7 +11,8 @@ layout: base
 {%- if page.subtitle %}
 <p class="post-sub">{{ page.subtitle | strip_html }}</p>
 {%- endif %}
-<p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>, {{ mins }} min read{% if page.last-updated %}, updated {{ page.last-updated | date: "%-d %b %Y" }}{% endif %}</p>
+{%- assign updated = page.last_modified_at | default: page.last-updated %}
+<p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%-d %b %Y" }}</time>, {{ mins }} min read{% if updated %}, updated {{ updated | date: "%-d %b %Y" }}{% endif %}</p>
 </div>
 </div>
 <div class="post-art">{% include art.html post=page hero=true %}</div>
@@ -57,7 +58,18 @@ layout: base
 {%- unless one -%}{%- assign one = page.next -%}{%- assign one_label = "next post" -%}{%- endunless -%}
 {%- assign two = nil -%}{%- assign two_label = "related" -%}
 {%- assign pool = site.posts | where: "section", page.section -%}
-{%- for p in pool -%}{%- if two == nil and p.url != page.url and p.url != one.url -%}{%- assign two = p -%}{%- endif -%}{%- endfor -%}
+{%- comment -%}Prefer shared tags in this section. On a tie keep the newest match.{%- endcomment -%}
+{%- assign best = -1 -%}
+{%- assign topics = page.tags | join: '|' | downcase | split: '|' -%}
+{%- for p in pool -%}
+  {%- if p.url == page.url or p.url == one.url -%}{%- continue -%}{%- endif -%}
+  {%- assign score = 0 -%}
+  {%- for tag in p.tags -%}
+    {%- assign topic = tag | downcase -%}
+    {%- if topics contains topic -%}{%- assign score = score | plus: 1 -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if score > best -%}{%- assign two = p -%}{%- assign best = score -%}{%- endif -%}
+{%- endfor -%}
 {%- if two == nil -%}{%- for p in site.posts -%}{%- if two == nil and p.url != page.url and p.url != one.url -%}{%- assign two = p -%}{%- endif -%}{%- endfor -%}{%- endif -%}
 {%- if one %}
 <nav class="keep" aria-label="Keep reading">

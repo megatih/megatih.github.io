@@ -26,8 +26,8 @@ The inspiration was SEGA’s 1998 arcade light-gun game *The House of the Dead 2
 
 Choose **Start Game**. Click or tap to shoot. Right-click, press **R**, or tap the ammo display to reload. **Esc** pauses. If you’re trying gyro, open the game in its own tab in desktop Chrome or Edge, then choose **Settings → Gyro aiming → Connect controller**. Put the controller down while it calibrates. The preview lets you check aim before the first encounter.
 
-<p><a href="{{ '/assets/games/dead-shift/index.html' | relative_url }}" target="_blank" rel="noopener"><strong>Open the full game in a new tab ↗</strong></a></p>
-<iframe title="Play Dead Shift" src="{{ '/assets/games/dead-shift/index.html' | relative_url }}" loading="lazy" allow="fullscreen; autoplay; hid" allowfullscreen style="display:block;width:100%;height:clamp(350px,54vw,620px);border:0;border-radius:.5rem;background:#080b0d;"></iframe>
+<p><a href="{{ '/assets/games/dead-shift/' | relative_url }}" target="_blank" rel="noopener"><strong>Open the full game in a new tab ↗</strong></a></p>
+<iframe title="Play Dead Shift" src="{{ '/assets/games/dead-shift/' | relative_url }}" loading="lazy" allow="fullscreen; autoplay; hid" allowfullscreen style="display:block;width:100%;height:clamp(350px,54vw,620px);border:0;border-radius:.5rem;background:#080b0d;"></iframe>
 
 ## What I actually typed
 

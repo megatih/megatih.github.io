@@ -2,6 +2,7 @@
 layout: page
 title: My Prayer Times
 subtitle: Prayer times, tahrim guidance, Qibla direction, and widgets with clear calculation context
+description: "Get My Prayer Times for iPhone and iPad. Check local prayer times, tahrim intervals and Qibla direction, set reminders and add widgets."
 permalink: /my-prayer-times/
 ---
 

@@ -8,11 +8,14 @@ Add a Markdown file to `_posts` named `YYYY-MM-DD-some-title.md`, then push it t
 
 ```yaml
 ---
-title: "The full title, used by search engines"
+title: "The full article title"
 subtitle: "One line under the title"
 tags: [swift, ios]
 
 # Everything below is optional
+description: "One sentence about what the reader will learn or try."
+share-title: "An alternative title for search results and shared links"
+# last_modified_at: 2026-12-28     # Only when you make a substantial update
 short-title: "A shorter title"     # the big lowercase one on the page
 section: guides                    # games, apps or guides: the filter buttons
 world: mint                        # lavender rose pink periwinkle orchid mint butter peach sky
@@ -63,6 +66,17 @@ Put a picture in the folder of its category and push. It appears at `/portfolio/
 bundle install
 bundle exec jekyll serve
 ```
+
+## Search visibility
+
+The theme writes the canonical URL, social cards and structured data. Jekyll
+generates `/sitemap.xml` and `/robots.txt` on each build. Keep the public
+HTML verification codes in `webmaster_verifications` in `_config.yml` after
+Google or Bing verifies the site. Use the content value only, never a password
+or API key. Empty values are skipped.
+
+After a production build, run `bundle exec ruby tools/check-seo.rb` to check
+the generated pages and sitemap.
 
 ## Credits
 

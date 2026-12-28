@@ -3,14 +3,21 @@
 
 title: megatih
 tagline: "my projects, explorations and interests"
-description: "Projects, explorations and interests from Megat Iskandar Hashim: games, apps, 3D scenes, AI experiments and guides."
+home_title: "megatih | Apps, Games, AI Projects and Programming Guides"
+description: "Play browser games, explore 3D scenes and try apps by Megat Iskandar Hashim (megatih). Follow step-by-step guides to Git, Linux and coding with AI."
 author: megatih
+author_name: "Megat Iskandar Hashim"
 url: "https://megatih.github.io"
 repository: megatih/megatih.github.io
 timezone: "Asia/Kuala_Lumpur"
 rss-description: "megatih: my projects, explorations and interests"
 share-img: /assets/img/brand/share.jpg
 twitter: megatih
+
+# Public HTML verification codes. Keep these in place after verification.
+webmaster_verifications:
+  google: "EYHh8LaFxM0_wb3EeqKraO9bhpqdV59NKai9QQZgOBQ"
+  bing: "013276890437A215124B1E3C94464BDA"
 
 # Footer links
 elsewhere:

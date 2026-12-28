@@ -1,10 +1,11 @@
 ---
 layout: post
 title: "Five web apps I built with AI: Recon Sensors, Nebula Strike, Mihrab, Dicebound and Arcana"
+share-title: "Five Free Browser Apps I Built with AI"
 short-title: "Five web apps I built with AI"
 subtitle: "Live object detection, a neon space shooter, prayer times, 3D dice and a tarot table"
 blurb: "Live object detection, a neon space shooter, prayer times, 3D dice and a tarot table. All five run in your browser."
-description: "Meet five free browser apps I built with the help of AI: the Recon Sensors object detector, Nebula Strike, Mihrab prayer times, the Dicebound 3D dice roller and the Arcana tarot table. What each one does and what makes it stand out."
+description: "Try live object detection, a space shooter, prayer times, 3D dice and a tarot table. All five apps run in your browser."
 section: apps
 world: sky
 cover-img: /assets/img/web-apps/share.jpg

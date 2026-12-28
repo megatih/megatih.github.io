@@ -1,10 +1,11 @@
 ---
 layout: post
 title: "A Lava Lamp for My Daughter, Made with Claude Opus 5.6"
+share-title: "A 3D Lava Lamp for My Daughter, Built with Claude Code"
 short-title: "A lava lamp for my daughter"
 subtitle: "We could never find a real one, so I asked Claude Code to build one that runs in the browser"
 blurb: "We could never find a real one, so I asked AI to build one. Stir it, heat it, or switch off gravity."
-description: "How a two-sentence prompt to Claude Code with Claude Opus 5.6 became a realistic 3D lava lamp with real fluid physics, and how to use it: colours, stirring, heating, gravity and more."
+description: "See how a two-sentence prompt became an interactive 3D lava lamp. Try stirring the wax, changing the heat or switching off gravity."
 section: games
 world: orchid
 cover-img: /assets/img/lavalamp/share.jpg

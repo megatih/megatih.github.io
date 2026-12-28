@@ -1,12 +1,13 @@
 ---
 layout: post
 title: "One Prompt, One City Block"
+share-title: "One Prompt, One 3D City Block with Claude Code"
 subtitle: "Discovering new ways to use Claude Code by asking for something a little too ambitious"
 cover-img: /assets/img/cityblock/overview.jpg
 thumbnail-img: /assets/img/cityblock/thumb.jpg
 share-img: /assets/img/cityblock/overview.jpg
 tags: [claude, claude-code, ai, threejs, webgl, 3d, projects]
-description: "Can Claude Code with Opus 5.5 recreate a living 3D city block from a prompt in a Matthew Berman video? Here are the exact prompt and settings, what happened, and tips so you can experiment too."
+description: "Explore Linden Av, a 3D city block with a working subway. See the prompt I gave Claude Code, the settings I used and the bugs it spotted."
 comments: true
 blurb: "Asking Claude Code for something a little too ambitious."
 section: games

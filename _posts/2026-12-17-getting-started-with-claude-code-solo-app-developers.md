@@ -1,12 +1,13 @@
 ---
 layout: post
 title: "Getting Started with Claude Code: A Guide for Solo App Developers"
+share-title: "Getting Started with Claude Code for Solo App Developers"
 subtitle: "Set it up once, learn one daily loop, and remember ten commands"
 cover-img: /assets/img/claude-code-start/cover.jpg
 thumbnail-img: /assets/img/claude-code-start/thumb.jpg
 share-img: /assets/img/claude-code-start/share.jpg
 tags: [claude, claude-code, ai, tutorial, productivity]
-description: "A beginner's Claude Code tutorial for solo app developers: install it, run the first setup commands, ship a small feature with a simple daily loop, and learn the ten commands worth remembering."
+description: "Install Claude Code, open a project and ship a small feature. Follow my daily workflow and keep ten useful commands handy."
 comments: true
 short-title: "Getting started with Claude Code"
 blurb: "Set it up once, learn one daily loop, and remember ten commands."
