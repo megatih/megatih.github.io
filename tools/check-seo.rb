@@ -15,7 +15,7 @@ xml = Nokogiri::XML(File.read(File.join(site, "sitemap.xml"))) { |c| c.strict.no
 urls = xml.remove_namespaces!.xpath("/urlset/url/loc").map(&:text)
 abort "Duplicate sitemap entries" unless urls == urls.uniq
 pages = Dir.glob("**/*.html", base: site).map { |path| root + path.delete_suffix("index.html") }
-excluded = %w[404.html page2/ saved/].map { |path| root + path }
+excluded = %w[404.html page2/ saved/ analytics/].map { |path| root + path }
 expected = pages - excluded
 abort "Missing pages: #{expected - urls}" unless (expected - urls).empty?
 abort "Excluded URL in sitemap" unless (excluded & urls).empty?
@@ -67,3 +67,18 @@ pages.each do |url|
 end
 abort "No posts found" if posts.zero?
 puts "SEO checks passed for #{posts} posts, #{urls.size} sitemap entries and #{excluded.size} exclusions."
+
+catalogue = JSON.parse(File.read(File.join(site, "assets/data/atlas.json"))).fetch("entries")
+paths = catalogue.map { |entry| entry.fetch("path") }
+abort "Duplicate analytics path" unless paths.uniq == paths
+abort "Missing article in catalogue" unless catalogue.count { |e| %w[post guide].include?(e["kind"]) } == posts
+paths.each do |path|
+  abort "Unpublished analytics path" unless expected.include?(config.fetch("url") + path)
+end
+pages.each do |url|
+  path = URI.parse(url).path
+  filename = path.end_with?("/") ? path + "index.html" : path
+  count = File.read(File.join(site, filename)).scan('src="/assets/js/atlas.js"').size
+  abort "Check analytics tag on #{url}" unless count == (paths.include?(path) ? 1 : 0)
+end
+puts "Site Atlas checked #{paths.size} pages."

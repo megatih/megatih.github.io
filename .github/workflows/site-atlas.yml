@@ -1,0 +1,34 @@
+name: Sync Site Atlas
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: site-atlas-production
+  cancel-in-progress: true
+jobs:
+  sync:
+    if: github.repository == 'megatih/megatih.github.io' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Wait for this revision to appear on GitHub Pages
+        run: |
+          for attempt in {1..60}; do
+            if curl --fail --silent --max-time 8 "https://megatih.github.io/assets/data/atlas.json?rev=$GITHUB_SHA&try=$attempt" |
+               jq -e --arg sha "$GITHUB_SHA" '.revision == $sha and (.entries | length > 0)' >/dev/null; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::This revision did not appear on Pages. Check the deployment."
+          exit 1
+      - name: Ask the NAS to fetch the published catalogue
+        env:
+          SYNC_KEY: ${{ secrets.SITE_ATLAS_SYNC }}
+        run: |
+          test -n "$SYNC_KEY"
+          curl --silent --show-error --fail --max-time 25 --retry 4 --retry-all-errors --retry-delay 12 \
+            -H "X-Atlas-Sync: $SYNC_KEY" --data "revision=$GITHUB_SHA" \
+            https://megatih.synology.me/_stats/blog-sync.php

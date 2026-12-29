@@ -1,0 +1,12 @@
+# The shared layout tracks these pages. Articles come from site.posts automatically.
+# Standalone pages also need the deferred atlas.js script in their own HTML.
+- { path: "/", title: "Blog home", kind: page }
+- { path: /aboutme/, title: "About Me", kind: page }
+- { path: /portfolio/, title: Portfolio, kind: page }
+- { path: /tags/, title: Tags, kind: page }
+- { path: /my-prayer-times/, title: "My Prayer Times", kind: page }
+- { path: /my-prayer-times/privacy/, title: "My Prayer Times Privacy Policy", kind: page }
+- { path: /my-prayer-times/support/, title: "My Prayer Times Support", kind: page }
+- { path: /assets/games/ashen-vow/, title: "Ashen Vow", kind: game }
+- { path: /assets/games/dead-shift/, title: "Dead Shift", kind: game }
+- { path: /cityblock/, title: "City Block", kind: demo }

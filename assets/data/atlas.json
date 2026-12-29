@@ -1,0 +1,15 @@
+---
+layout: null
+sitemap: false
+---
+{
+  "revision": {{ site.github.build_revision | jsonify }},
+  "entries": [
+    {%- for post in site.posts -%}
+    {% unless post.noindex %}
+    {"path":{{ post.url | jsonify }},"title":{{ post.title | strip_html | strip | jsonify }},"kind":"{% if post.section == 'guides' %}guide{% else %}post{% endif %}","published":"{{ post.date | date: '%Y-%m-%d' }}"},
+    {% endunless %}
+    {%- endfor -%}
+    {% for entry in site.data.atlas %}{{ entry | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}
+  ]
+}

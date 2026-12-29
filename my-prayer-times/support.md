@@ -148,6 +148,8 @@ Some dates and locations do not reach the solar angles required by the
 calculation method. The app reports this rather than silently substituting a
 different high-latitude rule.
 
+This website uses [cookieless analytics](/analytics/) to count visits. The My Prayer Times app has no analytics.
+
 ## Contact
 
 For support or suggestions, email
@@ -305,6 +307,8 @@ berkuasa agama lain yang berkelayakan.
 Pada sesetengah tarikh dan lokasi, Matahari tidak mencapai sudut yang
 diperlukan oleh kaedah pengiraan. Aplikasi melaporkan keadaan ini dan tidak
 menggantikan kaedah latitud tinggi yang lain secara senyap.
+
+Laman web ini menggunakan [analitik tanpa kuki](/analytics/) untuk mengira lawatan. Aplikasi My Prayer Times tidak menggunakan analitik.
 
 ## Hubungi
 

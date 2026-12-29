@@ -98,6 +98,8 @@ calculate prayer times and Qibla direction. The app does not request
 background location access and does not upload prayer schedules, compass
 readings, or notification data to the developer.
 
+This website uses [cookieless analytics](/analytics/) to count visits. The My Prayer Times app has no analytics.
+
 [Privacy Policy](/my-prayer-times/privacy/) ·
 [Support](/my-prayer-times/support/)
 
@@ -198,6 +200,8 @@ penjejakan merentas aplikasi. Lokasi digunakan semasa aplikasi digunakan untuk
 mengira waktu solat dan arah kiblat. Aplikasi tidak meminta akses lokasi latar
 belakang dan tidak memuat naik jadual solat, bacaan kompas atau data
 pemberitahuan kepada pembangun.
+
+Laman web ini menggunakan [analitik tanpa kuki](/analytics/) untuk mengira lawatan. Aplikasi My Prayer Times tidak menggunakan analitik.
 
 [Dasar Privasi](/my-prayer-times/privacy/) ·
 [Sokongan](/my-prayer-times/support/)

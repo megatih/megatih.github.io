@@ -9,5 +9,9 @@
 {% include footer.html %}
 {% include tabbar.html %}
 {% include palette.html %}
+{% if jekyll.environment == 'production' and page.noindex != true %}
+{% assign tracked = site.data.atlas | where: 'path', page.url | first %}
+{% if page.id or tracked %}<script defer src="/assets/js/atlas.js" referrerpolicy="no-referrer"></script>{% endif %}
+{% endif %}
 </body>
 </html>

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: My Prayer Times Privacy Policy
-subtitle: Effective June 15, 2026
+subtitle: App policy effective June 15, 2026 · Website notice added December 29, 2026
 description: "Learn how My Prayer Times uses location, stores preferences and widget data on your device, and handles notifications."
 permalink: /my-prayer-times/privacy/
 ---
@@ -82,6 +82,10 @@ The app:
 The app includes links to calculation references, religious-authority sites,
 support pages, and policy pages. Those external sites apply their own privacy
 policies when opened.
+
+## Website visits
+
+This website uses [cookieless analytics](/analytics/) to count visits. The My Prayer Times app has no analytics.
 
 ## Contact
 
@@ -166,6 +170,10 @@ Aplikasi ini:
 Aplikasi mengandungi pautan kepada rujukan pengiraan, laman pihak berkuasa
 agama, halaman sokongan dan halaman dasar. Laman luaran tersebut tertakluk
 kepada dasar privasi masing-masing apabila dibuka.
+
+## Lawatan ke laman web
+
+Laman web ini menggunakan [analitik tanpa kuki](/analytics/) untuk mengira lawatan. Aplikasi My Prayer Times tidak menggunakan analitik.
 
 ## Hubungi
 

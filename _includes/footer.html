@@ -10,6 +10,7 @@
 {%- for l in site.elsewhere %}
 <a href="{{ l.url | relative_url }}"{% if l.url contains '://' %} rel="me"{% endif %}>{{ l.name }}</a>
 {%- endfor %}
+<a href="/analytics/">Website analytics</a>
 </nav>
 </div>
 {% include logo.html label=true %}
